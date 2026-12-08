@@ -1,0 +1,10 @@
+@if (imageUrl(); as url) {
+  <img [src]="url" alt="" loading="lazy" />
+}
+<span class="scrim"></span>
+<app-icon class="play" name="play" />
+<span class="title">{{ title() }}</span>
+<span class="fx-visually-hidden">{{ clampedProgress() }} % visionné</span>
+<span class="track" aria-hidden="true">
+  <span class="bar" [style.width.%]="clampedProgress()"></span>
+</span>
