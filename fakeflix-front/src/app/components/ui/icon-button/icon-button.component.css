@@ -1,0 +1,45 @@
+:host {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--fx-radius-full);
+  background: transparent;
+  color: var(--fx-text-primary);
+  cursor: pointer;
+}
+
+:host([data-size='sm']) {
+  width: 32px;
+  height: 32px;
+}
+
+:host([data-variant='filled']) {
+  background: var(--fx-bg-elevated);
+  border-color: var(--fx-border-default);
+}
+:host([data-variant='filled']:hover) {
+  background: var(--fx-bg-skeleton);
+  border-color: var(--fx-border-strong);
+}
+:host([data-variant='ghost']:hover) { background: var(--fx-bg-elevated); }
+
+:host([data-variant='accent']) {
+  background: var(--fx-accent-default);
+  color: var(--fx-text-on-accent);
+}
+:host([data-variant='accent']:hover) { background: var(--fx-accent-hover); }
+
+:host(:disabled) {
+  color: var(--fx-text-muted);
+  cursor: not-allowed;
+}
+:host([data-variant='filled']:disabled),
+:host([data-variant='accent']:disabled) {
+  background: var(--fx-bg-surface);
+  border-color: var(--fx-border-default);
+}
+:host([data-variant='ghost']:disabled) { background: transparent; }
