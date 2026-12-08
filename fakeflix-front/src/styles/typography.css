@@ -1,0 +1,36 @@
+:root {
+  --fx-font-family: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
+
+  --fx-font-display: 700 3rem/3.5rem var(--fx-font-family);
+  --fx-font-h1: 700 2rem/2.5rem var(--fx-font-family);
+  --fx-font-h2: 600 1.5rem/2rem var(--fx-font-family);
+  --fx-font-h3: 600 1.125rem/1.625rem var(--fx-font-family);
+  --fx-font-body: 400 1rem/1.5rem var(--fx-font-family);
+  --fx-font-body-sm: 400 0.875rem/1.375rem var(--fx-font-family);
+  --fx-font-label: 500 0.875rem/1.25rem var(--fx-font-family);
+  --fx-font-button: 600 0.9375rem/1.25rem var(--fx-font-family);
+  --fx-font-caption: 400 0.75rem/1rem var(--fx-font-family);
+  --fx-font-overline: 600 0.6875rem/1rem var(--fx-font-family);
+
+  /* The `font` shorthand does not cover letter-spacing */
+  --fx-tracking-display: -1px;
+  --fx-tracking-h1: -0.5px;
+  --fx-tracking-h2: -0.25px;
+  --fx-tracking-caption: 0.2px;
+  --fx-tracking-overline: 1.2px;
+}
+
+.fx-display { font: var(--fx-font-display); letter-spacing: var(--fx-tracking-display); }
+.fx-h1 { font: var(--fx-font-h1); letter-spacing: var(--fx-tracking-h1); }
+.fx-h2 { font: var(--fx-font-h2); letter-spacing: var(--fx-tracking-h2); }
+.fx-h3 { font: var(--fx-font-h3); }
+.fx-body { font: var(--fx-font-body); }
+.fx-body-sm { font: var(--fx-font-body-sm); }
+.fx-label { font: var(--fx-font-label); }
+.fx-button-text { font: var(--fx-font-button); }
+.fx-caption { font: var(--fx-font-caption); letter-spacing: var(--fx-tracking-caption); }
+.fx-overline {
+  font: var(--fx-font-overline);
+  letter-spacing: var(--fx-tracking-overline);
+  text-transform: uppercase;
+}
