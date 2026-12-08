@@ -4,8 +4,11 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.example.fakeflix_api.dtos.ImageWidth;
+import com.example.fakeflix_api.dtos.Lang;
 import com.example.fakeflix_api.dtos.MovieSumTmdbDto;
 import com.example.fakeflix_api.dtos.MoviesSumTmdbListDto;
+import com.example.fakeflix_api.dtos.Period;
 import com.example.fakeflix_api.external_clients.TmdbClient;
 
 @Service
@@ -16,8 +19,8 @@ public class MovieService {
         this.tmdbClient = tmdbClient;
     }
 
-    public MoviesSumTmdbListDto getWeekTrendingMovies(String width, String lang) {
-        MoviesSumTmdbListDto response = tmdbClient.getWeekTrendingMovies(lang);
+    public MoviesSumTmdbListDto getWeekTrendingMovies(Period period, ImageWidth width, Lang lang) {
+        MoviesSumTmdbListDto response = tmdbClient.getWeekTrendingMovies(period, lang);
         List<MovieSumTmdbDto> updatedResults = response.results().stream()
                 .map(movie -> new MovieSumTmdbDto(
                         movie.adult(),

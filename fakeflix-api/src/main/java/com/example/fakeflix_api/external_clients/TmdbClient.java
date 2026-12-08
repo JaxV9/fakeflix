@@ -1,6 +1,8 @@
 package com.example.fakeflix_api.external_clients;
 
+import com.example.fakeflix_api.dtos.Lang;
 import com.example.fakeflix_api.dtos.MoviesSumTmdbListDto;
+import com.example.fakeflix_api.dtos.Period;
 
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -14,10 +16,10 @@ public class TmdbClient {
         this.tmdbRestClient = tmdbRestClient;
     }
 
-    public MoviesSumTmdbListDto getWeekTrendingMovies(String lang) {
-        String choosenLang = ("fr".equals(lang)) ? "fr-FR" : "en-EN";
+    public MoviesSumTmdbListDto getWeekTrendingMovies(Period period, Lang lang) {
+        String choosenLang = (lang == Lang.fr) ? "fr-FR" : "en-EN";
         return tmdbRestClient.get()
-                .uri("/trending/movie/week?language=" + choosenLang)
+                .uri("/trending/movie/" + period + "?language=" + choosenLang)
                 .retrieve()
                 .body(MoviesSumTmdbListDto.class);
     }
