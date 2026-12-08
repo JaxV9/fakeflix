@@ -1,0 +1,35 @@
+:host {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+select {
+  appearance: none;
+  height: 42px;
+  padding: 0 38px 0 14px;
+  border: 1px solid var(--fx-border-default);
+  border-radius: var(--fx-radius-md);
+  outline: none;
+  background: var(--fx-bg-elevated);
+  color: var(--fx-text-primary);
+  font: var(--fx-font-label);
+  cursor: pointer;
+}
+
+select:focus {
+  border-color: var(--fx-accent-default);
+  box-shadow: inset 0 0 0 1px var(--fx-accent-default);
+}
+
+select:disabled {
+  color: var(--fx-text-muted);
+  cursor: not-allowed;
+}
+
+app-icon {
+  position: absolute;
+  right: 14px;
+  color: var(--fx-text-secondary);
+  pointer-events: none;
+}
