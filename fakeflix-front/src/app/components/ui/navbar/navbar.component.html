@@ -1,0 +1,28 @@
+<a class="home" routerLink="/">
+  <app-logo class="desktop" />
+  <app-logo class="mobile" size="sm" />
+</a>
+
+<nav class="links desktop" aria-label="Navigation principale">
+  @for (item of items(); track item.path) {
+    <a appNavLink [routerLink]="item.path" routerLinkActive="is-active"
+      ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: item.path === '/' }">
+      {{ item.label }}
+    </a>
+  }
+</nav>
+
+<div class="actions">
+  <label class="search desktop">
+    <app-icon name="search" [size]="16" />
+    <input type="search" placeholder="Titres, genres, acteurs" aria-label="Rechercher"
+      (input)="onSearch($event)" />
+  </label>
+  <button appIconButton type="button" class="mobile" variant="ghost" icon="search"
+    aria-label="Rechercher" (click)="searchClick.emit()"></button>
+  <span class="profile">
+    <button appProfileAvatar type="button" size="sm" [name]="profileName()"
+      (click)="profileClick.emit()"></button>
+    <app-icon class="desktop" name="chevron-down" [size]="16" />
+  </span>
+</div>
