@@ -1,0 +1,94 @@
+<main>
+  <h1 class="fx-h1">Composants</h1>
+
+  @for (doc of docs; track doc.id) {
+    <section [id]="doc.id">
+      <h2 class="fx-h2">{{ doc.name }}</h2>
+      <p class="description">{{ doc.description }}</p>
+
+      <div class="example">
+        @switch (doc.id) {
+          @case ('logo') {
+            <app-logo />
+            <app-logo size="sm" />
+            <app-logo variant="mark" />
+          }
+          @case ('icon') {
+            @for (name of icons; track name) {
+              <app-icon [name]="name" [title]="name" />
+            }
+          }
+          @case ('button') {
+            <button appButton type="button" icon="play">Lecture</button>
+            <button appButton type="button" variant="secondary" icon="plus">Ma liste</button>
+            <button appButton type="button" variant="ghost">Annuler</button>
+            <button appButton type="button" disabled>Désactivé</button>
+          }
+          @case ('icon-button') {
+            <button appIconButton type="button" icon="plus" aria-label="Ajouter"></button>
+            <button appIconButton type="button" variant="ghost" icon="search" aria-label="Rechercher"></button>
+            <button appIconButton type="button" variant="accent" icon="play" aria-label="Lecture"></button>
+            <button appIconButton type="button" size="sm" icon="info" aria-label="Informations"></button>
+          }
+          @case ('chip') {
+            @for (item of genres; track item) {
+              <button appChip [selected]="selectedGenre() === item" (click)="selectedGenre.set(item)">
+                {{ item }}
+              </button>
+            }
+          }
+          @case ('input') {
+            <app-input label="Adresse e-mail" type="email" placeholder="nom@exemple.fr"
+              helper="Utilisée pour vous connecter" [formControl]="email" />
+            <app-input label="Mot de passe" type="password" error="Mot de passe trop court" />
+          }
+          @case ('select') {
+            <app-select label="Genre" [options]="genreOptions" [formControl]="genre" />
+          }
+          @case ('checkbox') {
+            <app-checkbox [formControl]="remember">Se souvenir de moi</app-checkbox>
+          }
+          @case ('toggle') {
+            <app-toggle label="Lecture automatique" [formControl]="autoplay" />
+            <span>Lecture automatique</span>
+          }
+          @case ('nav-link') {
+            <a appNavLink class="is-active">Accueil</a>
+            <a appNavLink>Films</a>
+            <a appNavLink disabled>Bientôt</a>
+          }
+          @case ('navbar') {
+            <div class="frame">
+              <app-navbar profileName="Alex" />
+            </div>
+          }
+          @case ('tab-bar') {
+            <div class="frame mobile-frame">
+              <app-tab-bar />
+            </div>
+          }
+          @case ('profile-avatar') {
+            <button appProfileAvatar type="button" name="Alex"></button>
+            <button appProfileAvatar type="button" size="sm" name="Alex"></button>
+          }
+          @case ('poster-card') {
+            <app-poster-card title="Horizon perdu" [rating]="8.4" [year]="2024" genre="Aventure" />
+          }
+          @case ('thumb-card') {
+            <button appThumbCard title="Les Veilleurs · S1 E3" progress="40"></button>
+          }
+          @case ('episode-row') {
+            <app-episode-row [number]="1" title="Le départ" duration="48 min"
+              overview="Une équipe quitte la ville à la recherche d'un signal venu du nord." />
+          }
+          @case ('skeleton') {
+            <app-skeleton variant="poster" />
+            <app-skeleton variant="thumb" />
+            <app-skeleton variant="line" />
+            <app-skeleton variant="hero" />
+          }
+        }
+      </div>
+    </section>
+  }
+</main>

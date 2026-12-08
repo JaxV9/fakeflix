@@ -1,0 +1,87 @@
+[
+  {
+    "id": "logo",
+    "name": "Logo",
+    "description": "Affiche la marque Fakeflix, en version complète, compacte ou réduite au symbole."
+  },
+  {
+    "id": "icon",
+    "name": "Icon",
+    "description": "Affiche une icône du design system, qui prend la couleur du texte qui l'entoure."
+  },
+  {
+    "id": "button",
+    "name": "Button",
+    "description": "Déclenche une action. La variante indique son importance : principale, secondaire ou discrète."
+  },
+  {
+    "id": "icon-button",
+    "name": "IconButton",
+    "description": "Bouton rond contenant seulement une icône, pour les actions compactes comme lire, ajouter ou fermer."
+  },
+  {
+    "id": "chip",
+    "name": "Chip",
+    "description": "Pastille sélectionnable pour filtrer un catalogue, par exemple par genre."
+  },
+  {
+    "id": "input",
+    "name": "Input",
+    "description": "Champ de saisie avec libellé, texte d'aide et message d'erreur."
+  },
+  {
+    "id": "select",
+    "name": "Select",
+    "description": "Liste déroulante pour choisir une valeur, comme un genre ou une saison."
+  },
+  {
+    "id": "checkbox",
+    "name": "Checkbox",
+    "description": "Case à cocher pour activer une option ou accepter une condition."
+  },
+  {
+    "id": "toggle",
+    "name": "Toggle",
+    "description": "Interrupteur qui active ou désactive immédiatement un réglage."
+  },
+  {
+    "id": "nav-link",
+    "name": "NavLink",
+    "description": "Lien de navigation qui met en évidence la page courante."
+  },
+  {
+    "id": "navbar",
+    "name": "Navbar",
+    "description": "Barre principale en haut de page : logo, rubriques, recherche et profil. Elle se simplifie sur mobile."
+  },
+  {
+    "id": "tab-bar",
+    "name": "TabBar",
+    "description": "Barre d'onglets en bas d'écran pour naviguer sur mobile. Elle est masquée sur grand écran, sauf dans cet exemple."
+  },
+  {
+    "id": "profile-avatar",
+    "name": "ProfileAvatar",
+    "description": "Représente un profil utilisateur, en grand pour le choisir ou en petit dans la barre de navigation."
+  },
+  {
+    "id": "poster-card",
+    "name": "PosterCard",
+    "description": "Affiche d'un film ou d'une série. Au survol ou au focus, elle montre ses informations et ses actions."
+  },
+  {
+    "id": "thumb-card",
+    "name": "ThumbCard",
+    "description": "Vignette horizontale pour reprendre une lecture, avec la progression de visionnage."
+  },
+  {
+    "id": "episode-row",
+    "name": "EpisodeRow",
+    "description": "Ligne d'une liste d'épisodes : numéro, vignette, titre, résumé et durée."
+  },
+  {
+    "id": "skeleton",
+    "name": "Skeleton",
+    "description": "Forme de remplacement affichée pendant le chargement d'un contenu."
+  }
+]
