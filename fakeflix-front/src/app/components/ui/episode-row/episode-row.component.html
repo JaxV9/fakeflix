@@ -1,0 +1,15 @@
+<span class="number">{{ number() }}</span>
+<div class="thumb">
+  @if (thumbnailUrl(); as url) {
+    <img [src]="url" alt="" loading="lazy" />
+  }
+</div>
+<div class="texts">
+  <h3>{{ title() }}</h3>
+  @if (overview()) {
+    <p>{{ overview() }}</p>
+  }
+</div>
+@if (duration()) {
+  <span class="duration">{{ duration() }}</span>
+}
