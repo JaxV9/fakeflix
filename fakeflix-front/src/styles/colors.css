@@ -1,0 +1,31 @@
+:root {
+  color-scheme: dark;
+
+  --fx-bg-base: #0f0f14;
+  --fx-bg-surface: #17171f;
+  --fx-bg-elevated: #20202b;
+  --fx-bg-skeleton: #262633;
+
+  --fx-border-default: #2e2e3d;
+  --fx-border-strong: #4a4a60;
+
+  --fx-text-primary: #f4f4f8;
+  --fx-text-secondary: #a3a3b8;
+  --fx-text-muted: #6e6e85;
+  --fx-text-on-accent: #ffffff;
+
+  --fx-accent-default: #7c5cff;
+  --fx-accent-hover: #937aff;
+  --fx-accent-pressed: #6746e6;
+  --fx-accent-disabled: #3a3560;
+
+  --fx-status-danger: #ff6b7a;
+  --fx-status-success: #3ddc97;
+  --fx-status-rating: #ffc857;
+
+  --fx-gradient-poster: linear-gradient(165deg, #4a3d9f 0%, #1a1738 55%, var(--fx-bg-base) 100%);
+  --fx-gradient-thumb: linear-gradient(165deg, #1f6a86 0%, #12222f 55%, var(--fx-bg-base) 100%);
+  --fx-gradient-episode: linear-gradient(157deg, #6b3fa0 0%, #1a1a3a 71%);
+  --fx-gradient-avatar: linear-gradient(143deg, var(--fx-accent-default) 0%, #3b2a8f 71%);
+  --fx-gradient-scrim: linear-gradient(transparent 45%, var(--fx-bg-base) 100%);
+}
