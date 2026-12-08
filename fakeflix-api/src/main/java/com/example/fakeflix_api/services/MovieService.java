@@ -16,8 +16,8 @@ public class MovieService {
         this.tmdbClient = tmdbClient;
     }
 
-    public MoviesSumTmdbListDto getWeekTrendingMovies(String width) {
-        MoviesSumTmdbListDto response = tmdbClient.getWeekTrendingMovies();
+    public MoviesSumTmdbListDto getWeekTrendingMovies(String width, String lang) {
+        MoviesSumTmdbListDto response = tmdbClient.getWeekTrendingMovies(lang);
         List<MovieSumTmdbDto> updatedResults = response.results().stream()
                 .map(movie -> new MovieSumTmdbDto(
                         movie.adult(),

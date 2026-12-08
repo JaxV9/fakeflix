@@ -19,9 +19,11 @@ public class MovieController {
         this.movieService = movieService;
     }
 
-    @GetMapping("/trend/week/{width}")
-    public MoviesSumTmdbListDto getWeekTrendingMovies(@PathVariable String width) {
-        return movieService.getWeekTrendingMovies(width);
+    @GetMapping("/trend/week/{width}/{lang}")
+    public MoviesSumTmdbListDto getWeekTrendingMovies(
+            @PathVariable String width,
+            @PathVariable String lang) {
+        return movieService.getWeekTrendingMovies(width, lang);
     }
 
 }

@@ -14,9 +14,10 @@ public class TmdbClient {
         this.tmdbRestClient = tmdbRestClient;
     }
 
-    public MoviesSumTmdbListDto getWeekTrendingMovies() {
+    public MoviesSumTmdbListDto getWeekTrendingMovies(String lang) {
+        String choosenLang = ("fr".equals(lang)) ? "fr-FR" : "en-EN";
         return tmdbRestClient.get()
-                .uri("/trending/movie/week?language=fr-FR")
+                .uri("/trending/movie/week?language=" + choosenLang)
                 .retrieve()
                 .body(MoviesSumTmdbListDto.class);
     }
