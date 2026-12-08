@@ -1,0 +1,16 @@
+<label [for]="id">{{ label() }}</label>
+<input
+  [id]="id"
+  [type]="type()"
+  [placeholder]="placeholder()"
+  [attr.autocomplete]="autocomplete()"
+  [value]="value()"
+  [disabled]="disabled()"
+  [attr.aria-invalid]="error() ? true : null"
+  [attr.aria-describedby]="error() || helper() ? id + '-helper' : null"
+  (input)="onInput($event)"
+  (blur)="onTouched()"
+/>
+@if (error() || helper()) {
+  <span class="helper" [id]="id + '-helper'">{{ error() || helper() }}</span>
+}
