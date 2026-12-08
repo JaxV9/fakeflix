@@ -1,0 +1,56 @@
+:host {
+  position: relative;
+  display: block;
+  width: 280px;
+  height: 158px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--fx-radius-md);
+  background: var(--fx-gradient-thumb);
+  color: var(--fx-text-primary);
+  cursor: pointer;
+}
+
+img,
+.scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+img { object-fit: cover; }
+.scrim { background: var(--fx-gradient-scrim); }
+
+.play {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.title {
+  position: absolute;
+  right: var(--fx-space-3);
+  bottom: var(--fx-space-4);
+  left: var(--fx-space-3);
+  overflow: hidden;
+  font: var(--fx-font-label);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--fx-border-default);
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  background: var(--fx-accent-default);
+}
