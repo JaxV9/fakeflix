@@ -1,0 +1,29 @@
+:host {
+  --mark-size: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fx-space-2);
+}
+
+:host(.is-small) { --mark-size: 26px; }
+:host(.is-mark) { --mark-size: 40px; }
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: var(--mark-size);
+  height: var(--mark-size);
+  border-radius: var(--fx-radius-md);
+  background: var(--fx-accent-default);
+  color: var(--fx-text-on-accent);
+}
+
+.word {
+  font: 700 1.75rem/normal var(--fx-font-family);
+  letter-spacing: -1.2px;
+  color: var(--fx-text-primary);
+}
+
+:host(.is-small) .word { font-size: 1.375rem; letter-spacing: -0.9px; }
+
+.accent { color: var(--fx-accent-default); }

@@ -1,0 +1,25 @@
+@if (posterUrl(); as url) {
+  <img [src]="url" alt="" loading="lazy" />
+}
+<div class="content">
+  <h3>{{ title() }}</h3>
+  <div class="extra">
+    <p class="meta">
+      @if (rating() !== null) {
+        <app-icon class="star" name="star" [size]="12" />
+        <span class="rating">{{ formattedRating() }}</span>
+      }
+      @if (details()) {
+        <span>{{ rating() !== null ? '· ' : '' }}{{ details() }}</span>
+      }
+    </p>
+    <div class="actions">
+      <button appIconButton type="button" size="sm" variant="accent" icon="play"
+        aria-label="Lecture" (click)="playClick.emit()"></button>
+      <button appIconButton type="button" size="sm" icon="plus"
+        aria-label="Ajouter à ma liste" (click)="addClick.emit()"></button>
+      <button appIconButton type="button" size="sm" icon="info"
+        aria-label="Plus d'informations" (click)="infoClick.emit()"></button>
+    </div>
+  </div>
+</div>
