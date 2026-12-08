@@ -1,0 +1,6 @@
+<span class="mark">
+  <app-icon name="play" [size]="variant() === 'mark' ? 22 : size() === 'sm' ? 14 : 18" />
+</span>
+@if (variant() === 'wordmark') {
+  <span class="word" aria-hidden="true">fakefli<span class="accent">x</span></span>
+}
