@@ -1,0 +1,10 @@
+<span class="avatar">
+  @if (imageUrl(); as url) {
+    <img class="photo" [src]="url" alt="" />
+  } @else if (size() === 'lg') {
+    <img src="images/avatar-user.svg" alt="" width="64" height="64" />
+  } @else {
+    <app-icon name="user" [size]="20" />
+  }
+</span>
+<span [class]="size() === 'sm' ? 'fx-visually-hidden' : 'name'">{{ name() }}</span>
