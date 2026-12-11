@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.fakeflix_api.dtos.ImageWidth;
 import com.example.fakeflix_api.dtos.Lang;
+import com.example.fakeflix_api.dtos.MoviesSumListDto;
 import com.example.fakeflix_api.dtos.MoviesSumTmdbListDto;
 import com.example.fakeflix_api.dtos.Period;
 import com.example.fakeflix_api.services.MovieService;
@@ -22,12 +23,11 @@ public class MovieController {
         this.movieService = movieService;
     }
 
-    @GetMapping("/trend/{period}/{width}/{lang}")
-    public MoviesSumTmdbListDto getWeekTrendingMovies(
+    @GetMapping("/trend/{period}/{lang}")
+    public MoviesSumListDto getWeekTrendingMovies(
             @PathVariable Period period,
-            @PathVariable ImageWidth width,
             @PathVariable Lang lang) {
-        return movieService.getWeekTrendingMovies(period, width, lang);
+        return movieService.getWeekTrendingMovies(period, lang);
     }
 
 }

@@ -6,7 +6,9 @@ import org.springframework.stereotype.Service;
 
 import com.example.fakeflix_api.dtos.ImageWidth;
 import com.example.fakeflix_api.dtos.Lang;
+import com.example.fakeflix_api.dtos.MovieSumDto;
 import com.example.fakeflix_api.dtos.MovieSumTmdbDto;
+import com.example.fakeflix_api.dtos.MoviesSumListDto;
 import com.example.fakeflix_api.dtos.MoviesSumTmdbListDto;
 import com.example.fakeflix_api.dtos.Period;
 import com.example.fakeflix_api.external_clients.TmdbClient;
@@ -19,12 +21,15 @@ public class MovieService {
         this.tmdbClient = tmdbClient;
     }
 
-    public MoviesSumTmdbListDto getWeekTrendingMovies(Period period, ImageWidth width, Lang lang) {
+    public MoviesSumListDto getWeekTrendingMovies(Period period, Lang lang) {
         MoviesSumTmdbListDto response = tmdbClient.getWeekTrendingMovies(period, lang);
-        List<MovieSumTmdbDto> updatedResults = response.results().stream()
-                .map(movie -> new MovieSumTmdbDto(
+        List<MovieSumDto> updatedResults = response.results().stream()
+                .map(movie -> new MovieSumDto(
                         movie.adult(),
-                        "https://image.tmdb.org/t/p/" + width + movie.backdropPath(),
+                        "https://image.tmdb.org/t/p/w300" + movie.backdropPath(),
+                        "https://image.tmdb.org/t/p/w780" + movie.backdropPath(),
+                        "https://image.tmdb.org/t/p/w1280" + movie.backdropPath(),
+                        "https://image.tmdb.org/t/p/original" + movie.backdropPath(),
                         movie.genreIds(),
                         movie.id(),
                         movie.title(),
@@ -32,7 +37,10 @@ public class MovieService {
                         movie.originalTitle(),
                         movie.overview(),
                         movie.popularity(),
-                        "https://image.tmdb.org/t/p/" + width + movie.posterPath(),
+                        "https://image.tmdb.org/t/p/w300" + movie.posterPath(),
+                        "https://image.tmdb.org/t/p/w780" + movie.posterPath(),
+                        "https://image.tmdb.org/t/p/w1280" + movie.posterPath(),
+                        "https://image.tmdb.org/t/p/original" + movie.posterPath(),
                         movie.releaseDate(),
                         movie.softcore(),
                         movie.video(),
@@ -41,6 +49,6 @@ public class MovieService {
                         movie.mediaType()))
                 .toList();
 
-        return new MoviesSumTmdbListDto(response.page(), updatedResults);
+        return new MoviesSumListDto(response.page(), updatedResults);
     }
 }
