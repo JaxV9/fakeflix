@@ -1,7 +1,16 @@
 :host {
+  position: relative;
   display: block;
   min-height: 100vh;
   padding-bottom: var(--fx-space-16);
+}
+
+/* Over the hero, the navbar fades from the page color instead of being solid */
+app-navbar.overlay {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgb(15 15 20 / 0.9), transparent);
 }
 
 main {

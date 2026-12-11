@@ -12,8 +12,12 @@ export class MoviesService {
   readonly loading = this.facade.loading;
   readonly error = this.facade.error;
 
-  loadTrending(params: TrendingMoviesParams): void {
+  private loadTrending(params: TrendingMoviesParams): void {
     this.facade.loadTrendingMovies(params);
+  }
+
+  loadDayTrending() {
+    this.loadTrending({ period: 'day', lang: 'fr' });
   }
 
 }

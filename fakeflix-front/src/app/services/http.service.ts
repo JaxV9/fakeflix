@@ -16,6 +16,6 @@ export class HttpService {
   }
 
   loadTrendingMovies(params: TrendingMoviesParams): Observable<MovieSummaryList> {
-    return this.get<MovieSummaryList>(`/api/movies/trend/${params.period}/${params.width}/${params.lang}`);
+    return this.get<MovieSummaryList>(`/api/movies/trend/${params.period}/${params.lang}`);
   }
 }

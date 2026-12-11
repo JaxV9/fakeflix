@@ -1,10 +1,8 @@
 export type TrendPeriod = 'day' | 'week';
-export type ImageWidth = 'w300' | 'w780' | 'w1280' | 'original';
 export type Lang = 'fr' | 'en';
 
 export interface TrendingMoviesParams {
   period: TrendPeriod;
-  width: ImageWidth;
   lang: Lang;
 }
 
@@ -14,8 +12,15 @@ export interface MovieSummary {
   original_title: string;
   original_language: string;
   overview: string;
-  backdrop_path: string;
-  poster_path: string;
+  // Image URLs in every TMDB size (the API spells "High" as "Hight")
+  backdropSmallPath: string;
+  backdropMediumPath: string;
+  backdropHightPath: string;
+  backdropOriginalPath: string;
+  posterSmallPath: string;
+  posterMediumPath: string;
+  posterHightPath: string;
+  posterOriginalPath: string;
   release_date: string;
   genre_ids: number[];
   popularity: number;

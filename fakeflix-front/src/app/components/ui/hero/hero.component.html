@@ -1,0 +1,29 @@
+@for (movie of movies(); track movie.id; let i = $index) {
+  <article class="slide" [class.active]="i === activeIndex()"
+    [attr.aria-hidden]="i === activeIndex() ? null : 'true'"
+    [attr.inert]="i === activeIndex() ? null : ''">
+    @if (movie.backdropOriginalPath) {
+      <img class="backdrop" [src]="movie.backdropOriginalPath" alt="" />
+    }
+    <div class="scrim"></div>
+
+    <div class="content">
+      <p class="eyebrow">Film · Tendance</p>
+      <h1>{{ movie.title }}</h1>
+      <p class="meta">
+        <app-icon class="star" name="star" [size]="16" />
+        <span class="rating">{{ rating(movie.vote_average) }}</span>
+        @if (year(movie.release_date); as releaseYear) {
+          <span>{{ releaseYear }}</span>
+        }
+      </p>
+      <p class="overview">{{ movie.overview }}</p>
+      <div class="actions">
+        <button appButton type="button" icon="play" (click)="playClick.emit(movie)">Lecture</button>
+        <button appButton type="button" variant="secondary" icon="info" (click)="infoClick.emit(movie)">
+          Plus d’infos
+        </button>
+      </div>
+    </div>
+  </article>
+}
