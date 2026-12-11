@@ -1,0 +1,44 @@
+<app-navbar />
+
+<main>
+  @if (loading() || (!trending().length && !error())) {
+    <div class="hero-skeleton" aria-busy="true" aria-label="Chargement">
+      <app-skeleton class="hero-eyebrow" />
+      <app-skeleton class="hero-title" />
+      <div class="hero-lines">
+        <app-skeleton class="hero-line-md" />
+        <app-skeleton class="hero-line-lg" />
+        <app-skeleton class="hero-line-sm" />
+      </div>
+      <div class="hero-actions">
+        <app-skeleton class="hero-btn-sm" />
+        <app-skeleton class="hero-btn-lg" />
+      </div>
+    </div>
+
+    <section class="carousel">
+      <app-skeleton class="title-skeleton" />
+      <div class="row">
+        @for (i of skeletonPosters; track i) {
+          <app-skeleton variant="poster" />
+        }
+      </div>
+    </section>
+  } @else if (error()) {
+    <p class="error" role="alert">Impossible de charger les films pour le moment.</p>
+  } @else {
+    <section class="carousel">
+      <h2>Tendances</h2>
+      <div class="row">
+        @for (movie of trending(); track movie.id) {
+          <app-poster-card
+            [title]="movie.title"
+            [posterUrl]="movie.poster_path"
+            [rating]="movie.vote_average"
+            [year]="year(movie.release_date)"
+          />
+        }
+      </div>
+    </section>
+  }
+</main>
