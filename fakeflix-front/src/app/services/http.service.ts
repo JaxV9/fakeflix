@@ -2,6 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
+import { MovieSummaryList, TrendingMoviesParams } from '../models/movie';
 
 @Injectable({
   providedIn: 'root',
@@ -10,4 +11,11 @@ export class HttpService {
   private http = inject(HttpClient);
   private baseUrl = environment.httpBaseUrl.replace(/\/+$/, '');
 
+  get<T>(path: string): Observable<T> {
+    return this.http.get<T>(`${this.baseUrl}${path}`);
+  }
+
+  loadTrendingMovies(params: TrendingMoviesParams): Observable<MovieSummaryList> {
+    return this.get<MovieSummaryList>(`/api/movies/trend/${params.period}/${params.width}/${params.lang}`);
+  }
 }
