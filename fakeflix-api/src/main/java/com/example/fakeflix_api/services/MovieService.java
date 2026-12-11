@@ -4,10 +4,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.example.fakeflix_api.dtos.ImageWidth;
 import com.example.fakeflix_api.dtos.Lang;
 import com.example.fakeflix_api.dtos.MovieSumDto;
-import com.example.fakeflix_api.dtos.MovieSumTmdbDto;
 import com.example.fakeflix_api.dtos.MoviesSumListDto;
 import com.example.fakeflix_api.dtos.MoviesSumTmdbListDto;
 import com.example.fakeflix_api.dtos.Period;
