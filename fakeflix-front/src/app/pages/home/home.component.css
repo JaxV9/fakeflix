@@ -42,12 +42,6 @@ main {
   margin-top: var(--fx-space-2);
 }
 
-.carousel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--fx-space-4);
-}
-
 h2 {
   padding: 0 var(--fx-space-16);
   font: var(--fx-font-h2);

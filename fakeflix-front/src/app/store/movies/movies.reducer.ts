@@ -1,15 +1,17 @@
 import { createFeature, createReducer, on } from '@ngrx/store';
-import { MovieSummary } from '../../models/movie';
+import { MovieSummary, MovieType } from '../../models/movie';
 import { MoviesActions } from './movies.actions';
 
 export interface MoviesState {
   trending: MovieSummary[];
+  moviesType: MovieType[];
   loading: boolean;
   error: string | null;
 }
 
 const initialState: MoviesState = {
   trending: [],
+  moviesType: [],
   loading: false,
   error: null,
 };
@@ -25,6 +27,16 @@ export const moviesFeature = createFeature({
       loading: false,
     })),
     on(MoviesActions.loadTrendingMoviesFailure, (state, { error }): MoviesState => ({
+      ...state,
+      loading: false,
+      error,
+    })),
+    on(MoviesActions.loadMoviesTypeSuccess, (state, { results }): MoviesState => ({
+      ...state,
+      moviesType: results,
+      loading: false,
+    })),
+    on(MoviesActions.loadMoviesTypeFailure, (state, { error }): MoviesState => ({
       ...state,
       loading: false,
       error,

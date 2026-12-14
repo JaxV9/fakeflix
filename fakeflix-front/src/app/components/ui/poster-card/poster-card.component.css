@@ -11,6 +11,15 @@
   transition: transform 0.2s ease;
 }
 
+:host([data-genre-color]) { cursor: pointer; }
+:host([data-genre-color='1']) { background: var(--fx-gradient-genre-1) border-box; }
+:host([data-genre-color='2']) { background: var(--fx-gradient-genre-2) border-box; }
+:host([data-genre-color='3']) { background: var(--fx-gradient-genre-3) border-box; }
+:host([data-genre-color='4']) { background: var(--fx-gradient-genre-4) border-box; }
+:host([data-genre-color='5']) { background: var(--fx-gradient-genre-5) border-box; }
+:host([data-genre-color='6']) { background: var(--fx-gradient-genre-6) border-box; }
+:host([data-genre-color='7']) { background: var(--fx-gradient-genre-7) border-box; }
+
 img {
   position: absolute;
   inset: 0;
@@ -19,7 +28,7 @@ img {
   object-fit: cover;
 }
 
-.content {
+.content, .content2 {
   position: relative;
   width: 100%;
   padding: 48px var(--fx-space-3) var(--fx-space-3);

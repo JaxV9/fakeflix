@@ -36,3 +36,8 @@ export interface MovieSummaryList {
   page: number;
   results: MovieSummary[];
 }
+
+export interface MovieType {
+  id: number;
+  name: string;
+}

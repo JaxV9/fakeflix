@@ -1,0 +1,10 @@
+<section class="carousel">
+    <h2>Par genres</h2>
+    <div class="row">
+        @for (type of moviesType(); track type.id) {
+            <app-poster-card [title]="type.name"
+            [isMovie]="false"
+            [colorIndex]="$index" />
+        }
+    </div>
+</section>

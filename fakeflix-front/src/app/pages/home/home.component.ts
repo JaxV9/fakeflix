@@ -4,16 +4,18 @@ import { HeroComponent } from '../../components/ui/hero/hero.component';
 import { NavbarComponent } from '../../components/ui/navbar/navbar.component';
 import { PosterCardComponent } from '../../components/ui/poster-card/poster-card.component';
 import { SkeletonComponent } from '../../components/ui/skeleton/skeleton.component';
+import { TrendingCarouselComponent } from '../../components/trending-carousel/trending-carousel.component';
+import { MoviesTypeCarouselComponent } from '../../components/movies-type-carousel/movies-type-carousel.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [HeroComponent, NavbarComponent, PosterCardComponent, SkeletonComponent],
+  imports: [HeroComponent, NavbarComponent, SkeletonComponent, TrendingCarouselComponent, MoviesTypeCarouselComponent, PosterCardComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent {
   private moviesService = inject(MoviesService);
 
   protected readonly trending = this.moviesService.trending;
@@ -25,11 +27,4 @@ export class HomeComponent implements OnInit {
 
   protected readonly skeletonPosters = Array.from({ length: 7 }, (_, i) => i);
 
-  ngOnInit(): void {
-    this.moviesService.loadDayTrending();
-  }
-
-  protected year(releaseDate: string): string | null {
-    return releaseDate ? releaseDate.slice(0, 4) : null;
-  }
 }

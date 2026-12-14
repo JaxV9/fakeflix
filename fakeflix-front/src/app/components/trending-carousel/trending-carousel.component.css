@@ -1,0 +1,26 @@
+:host {
+    .carousel {
+        display: flex;
+        flex-direction: column;
+        gap: var(--fx-space-4);
+    }
+
+    .row {
+        display: flex;
+        gap: var(--fx-space-4);
+        /* Vertical padding leaves room for the hover scale of the cards */
+        padding: var(--fx-space-4) var(--fx-space-16);
+        overflow-x: auto;
+    }
+
+    .row>* {
+        flex-shrink: 0;
+    }
+
+    h2 {
+        padding: 0 var(--fx-space-16);
+        font: var(--fx-font-h2);
+        letter-spacing: var(--fx-tracking-h2);
+    }
+
+}

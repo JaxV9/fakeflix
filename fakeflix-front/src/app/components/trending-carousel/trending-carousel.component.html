@@ -1,0 +1,9 @@
+<section class="carousel">
+  <h2>Tendances</h2>
+  <div class="row">
+    @for (movie of trending(); track movie.id) {
+    <app-poster-card [title]="movie.title" [posterUrl]="movie.posterMediumPath" [rating]="movie.vote_average"
+      [year]="year(movie.release_date)" />
+    }
+  </div>
+</section>

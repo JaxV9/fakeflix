@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { effect, inject, Injectable } from '@angular/core';
 import { TrendingMoviesParams } from '../models/movie';
 import { MoviesFacade } from '../store/movies/movies.facade';
 
@@ -9,6 +9,7 @@ export class MoviesService {
   private facade = inject(MoviesFacade);
 
   readonly trending = this.facade.trendingMovies;
+  readonly moviesType = this.facade.moviesType;
   readonly loading = this.facade.loading;
   readonly error = this.facade.error;
 
@@ -18,6 +19,17 @@ export class MoviesService {
 
   loadDayTrending() {
     this.loadTrending({ period: 'day', lang: 'fr' });
+  }
+
+  loadMoviesType() {
+    this.facade.loadMoviesType('fr');
+  }
+
+  constructor() {
+    effect(() => {
+      this.loadDayTrending();
+      this.loadMoviesType();
+    }, { allowSignalWrites: true })
   }
 
 }
