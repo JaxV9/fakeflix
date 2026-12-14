@@ -3,12 +3,13 @@ package com.example.fakeflix_api.controllers;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.example.fakeflix_api.dtos.ImageWidth;
 import com.example.fakeflix_api.dtos.Lang;
 import com.example.fakeflix_api.dtos.MoviesSumListDto;
-import com.example.fakeflix_api.dtos.MoviesSumTmdbListDto;
+import com.example.fakeflix_api.dtos.MoviesTypeListTmdbDto;
 import com.example.fakeflix_api.dtos.Period;
 import com.example.fakeflix_api.services.MovieService;
+
+import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,6 +29,11 @@ public class MovieController {
             @PathVariable Period period,
             @PathVariable Lang lang) {
         return movieService.getWeekTrendingMovies(period, lang);
+    }
+
+    @GetMapping("/types/{lang}")
+    public List<MoviesTypeListTmdbDto.Genres> getMoviesType(@PathVariable Lang lang) {
+        return movieService.getMoviesType(lang);
     }
 
 }

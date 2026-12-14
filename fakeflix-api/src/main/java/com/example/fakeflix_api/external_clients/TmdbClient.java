@@ -2,7 +2,10 @@ package com.example.fakeflix_api.external_clients;
 
 import com.example.fakeflix_api.dtos.Lang;
 import com.example.fakeflix_api.dtos.MoviesSumTmdbListDto;
+import com.example.fakeflix_api.dtos.MoviesTypeListTmdbDto;
 import com.example.fakeflix_api.dtos.Period;
+
+import java.util.List;
 
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -22,5 +25,13 @@ public class TmdbClient {
                 .uri("/trending/movie/" + period + "?language=" + choosenLang)
                 .retrieve()
                 .body(MoviesSumTmdbListDto.class);
+    }
+
+    public List<MoviesTypeListTmdbDto.Genres> getMoviesType(Lang lang) {
+        String choosenLang = (lang == Lang.fr) ? "fr-FR" : "en-EN";
+        return tmdbRestClient.get()
+                .uri("/genre/movie/list" + "?language=" + choosenLang)
+                .retrieve()
+                .body(MoviesTypeListTmdbDto.class).genres();
     }
 }
