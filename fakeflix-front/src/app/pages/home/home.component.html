@@ -16,18 +16,18 @@
       </div>
     </div>
 
-    <section class="carousel">
+    <section class="fx-carousel">
       <app-skeleton class="title-skeleton" />
-      <div class="row">
+      <div class="fx-carousel-row">
         @for (i of skeletonPosters; track i) {
           <app-skeleton variant="poster" />
         }
       </div>
     </section>
   } @else if (error()) {
-    <p class="error" role="alert">Impossible de charger les films pour le moment.</p>
+    <p class="fx-error" role="alert">Impossible de charger les films pour le moment.</p>
   } @else {
-    <app-hero [movies]="heroMovies()" />
+    <app-hero [movies]="heroMovies()" (infoClick)="openMovie($event)" />
     <app-trending-carousel />
     <app-movies-type-carousel />
   }

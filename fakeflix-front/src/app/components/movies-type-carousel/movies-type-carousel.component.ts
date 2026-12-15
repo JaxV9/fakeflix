@@ -6,8 +6,7 @@ import { MoviesService } from '../../services/movies.service';
   selector: 'app-movies-type-carousel',
   standalone: true,
   imports: [PosterCardComponent],
-  templateUrl: './movies-type-carousel.component.html',
-  styleUrl: './movies-type-carousel.component.css'
+  templateUrl: './movies-type-carousel.component.html'
 })
 export class MoviesTypeCarouselComponent {
   private moviesService = inject(MoviesService);

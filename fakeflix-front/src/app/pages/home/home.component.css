@@ -26,7 +26,7 @@ main {
   justify-content: center;
   gap: var(--fx-space-4);
   height: 480px;
-  padding: 0 var(--fx-space-16);
+  padding: 0 var(--fx-page-gutter);
   background: var(--fx-bg-surface);
 }
 
@@ -42,12 +42,6 @@ main {
   margin-top: var(--fx-space-2);
 }
 
-h2 {
-  padding: 0 var(--fx-space-16);
-  font: var(--fx-font-h2);
-  letter-spacing: var(--fx-tracking-h2);
-}
-
 /* Element selector raises specificity above the skeleton's own variant sizes */
 app-skeleton.hero-eyebrow { width: 120px; height: 12px; }
 app-skeleton.hero-title { width: 520px; height: 40px; }
@@ -56,22 +50,7 @@ app-skeleton.hero-line-md { width: 420px; height: 14px; }
 app-skeleton.hero-line-lg { width: 480px; height: 14px; }
 app-skeleton.hero-btn-sm { width: 140px; height: 44px; }
 app-skeleton.hero-btn-lg { width: 170px; height: 44px; }
-app-skeleton.title-skeleton { width: 200px; height: 20px; margin-left: var(--fx-space-16); }
-
-.row {
-  display: flex;
-  gap: var(--fx-space-4);
-  /* Vertical padding leaves room for the hover scale of the cards */
-  padding: var(--fx-space-4) var(--fx-space-16);
-  overflow-x: auto;
-}
-
-.row > * { flex-shrink: 0; }
-
-.error {
-  padding: var(--fx-space-16);
-  color: var(--fx-text-secondary);
-}
+app-skeleton.title-skeleton { width: 200px; height: 20px; margin-left: var(--fx-page-gutter); }
 
 footer {
   display: flex;
@@ -85,8 +64,6 @@ footer {
 }
 
 @media (max-width: 767px) {
-  .hero-skeleton { height: 320px; padding: 0 var(--fx-space-4); }
-  h2, footer { padding-left: var(--fx-space-4); padding-right: var(--fx-space-4); }
-  .row { padding-left: var(--fx-space-4); padding-right: var(--fx-space-4); }
-  app-skeleton.title-skeleton { margin-left: var(--fx-space-4); }
+  .hero-skeleton { height: 320px; }
+  footer { padding-left: var(--fx-space-4); padding-right: var(--fx-space-4); }
 }

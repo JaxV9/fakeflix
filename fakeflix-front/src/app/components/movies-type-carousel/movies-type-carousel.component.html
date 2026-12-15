@@ -1,6 +1,6 @@
-<section class="carousel">
-    <h2>Par genres</h2>
-    <div class="row">
+<section class="fx-carousel">
+    <h2 class="fx-h2 fx-carousel-title">Par genres</h2>
+    <div class="fx-carousel-row">
         @for (type of moviesType(); track type.id) {
             <app-poster-card [title]="type.name"
             [isMovie]="false"

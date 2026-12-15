@@ -13,3 +13,10 @@
   --fx-radius-lg: 16px;
   --fx-radius-full: 999px;
 }
+
+/* Horizontal page margin shared by every section, narrower on mobile */
+:root { --fx-page-gutter: var(--fx-space-16); }
+
+@media (max-width: 767px) {
+  :root { --fx-page-gutter: var(--fx-space-4); }
+}

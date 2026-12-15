@@ -41,3 +41,24 @@ export interface MovieType {
   id: number;
   name: string;
 }
+
+export interface MovieDetails {
+  adult: boolean;
+  backdrop_path: string | null;
+  belongs_to_collection: unknown | null;
+  budget: number;
+  genres: MovieType[];
+  homepage: string;
+  id: number;
+  imdb_id: string | null;
+  original_language: string;
+  original_title: string;
+  overview: string;
+  popularity: number;
+  poster_path: string | null;
+  release_date: string;
+  runtime: number | null;
+  title: string;
+  vote_average: number;
+  vote_count: number;
+}

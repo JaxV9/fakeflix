@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { MovieSummary } from '../../models/movie';
 import { MoviesService } from '../../services/movies.service';
 import { HeroComponent } from '../../components/ui/hero/hero.component';
 import { NavbarComponent } from '../../components/ui/navbar/navbar.component';
@@ -17,6 +19,7 @@ import { MoviesTypeCarouselComponent } from '../../components/movies-type-carous
 })
 export class HomeComponent {
   private moviesService = inject(MoviesService);
+  private router = inject(Router);
 
   protected readonly trending = this.moviesService.trending;
   protected readonly loading = this.moviesService.loading;
@@ -24,6 +27,10 @@ export class HomeComponent {
 
   protected readonly heroMovies = computed(() => this.trending().slice(0, 3));
   protected readonly isLoading = computed(() => this.loading() || (!this.trending().length && !this.error()));
+
+  protected openMovie(movie: MovieSummary): void {
+    this.router.navigate(['/movie', movie.id]);
+  }
 
   protected readonly skeletonPosters = Array.from({ length: 7 }, (_, i) => i);
 

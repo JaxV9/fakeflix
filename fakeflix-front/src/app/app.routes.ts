@@ -8,6 +8,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home/home.component').then((m) => m.HomeComponent),
   },
   {
+    path: 'movie/:id',
+    title: 'Fiche film – Fakeflix',
+    loadComponent: () =>
+      import('./pages/movie-details/movie-details.component').then((m) => m.MovieDetailsComponent),
+  },
+  {
     path: 'doc',
     title: 'Composants – Fakeflix',
     loadComponent: () => import('./pages/doc/doc.component').then((m) => m.DocComponent),

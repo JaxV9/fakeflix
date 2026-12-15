@@ -1,0 +1,63 @@
+<main class="hero">
+  @if (movie(); as movie) {
+    @if (backdropUrl(); as url) {
+      <img class="fx-backdrop" [src]="url" alt="" />
+    }
+    <div class="fx-backdrop-scrim"></div>
+
+    <app-navbar class="navbar" />
+
+    <div class="content">
+      @if (posterUrl(); as url) {
+        <img class="poster" [src]="url" [alt]="'Affiche de ' + movie.title" />
+      } @else {
+        <div class="poster poster-fallback">{{ movie.title }}</div>
+      }
+
+      <div class="info fx-hero-info">
+        <p class="fx-eyebrow">Film</p>
+        <h1 class="fx-hero-title">{{ movie.title }}</h1>
+
+        <p class="fx-meta">
+          <app-icon class="fx-meta-star" name="star" [size]="16" />
+          <span class="fx-meta-rating">{{ rating() }}</span>
+          @if (year(); as releaseYear) {
+            <span>{{ releaseYear }}</span>
+          }
+          @if (runtime(); as duration) {
+            <span>{{ duration }}</span>
+          }
+        </p>
+
+        @if (movie.genres.length) {
+          <ul class="genres">
+            @for (genre of movie.genres; track genre.id) {
+              <li class="genre">{{ genre.name }}</li>
+            }
+          </ul>
+        }
+
+        <p class="fx-overview overview">{{ movie.overview }}</p>
+
+        <div class="fx-actions">
+          <button appButton type="button" icon="play">Lecture</button>
+          <button appButton type="button" variant="secondary" icon="plus">Ajouter à ma liste</button>
+        </div>
+      </div>
+    </div>
+  } @else if (error()) {
+    <app-navbar class="navbar" />
+    <p class="fx-error error" role="alert">Impossible de charger la fiche du film pour le moment.</p>
+  } @else {
+    <app-navbar class="navbar" />
+    <div class="content" aria-busy="true" aria-label="Chargement">
+      <app-skeleton class="poster-skeleton" />
+      <div class="info fx-hero-info">
+        <app-skeleton class="line-eyebrow" />
+        <app-skeleton class="line-title" />
+        <app-skeleton class="line-text" />
+        <app-skeleton class="line-text" />
+      </div>
+    </div>
+  }
+</main>
