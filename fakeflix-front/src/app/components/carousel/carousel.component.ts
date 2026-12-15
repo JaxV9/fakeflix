@@ -1,19 +1,19 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
-import { MoviesService } from '../../services/movies.service';
+import { MovieSummary } from '../../models/movie';
 import { PosterCardComponent } from '../ui/poster-card/poster-card.component';
 
 @Component({
-  selector: 'app-trending-carousel',
+  selector: 'app-carousel',
   standalone: true,
   imports: [PosterCardComponent],
-  templateUrl: './trending-carousel.component.html'
+  templateUrl: './carousel.component.html'
 })
-export class TrendingCarouselComponent {
-  private moviesService = inject(MoviesService);
+export class CarouselComponent {
   private router = inject(Router);
-  protected readonly trending = this.moviesService.trending;
 
+  readonly title = input.required<string>();
+  readonly movies = input.required<MovieSummary[]>();
 
   protected openMovie(id: number): void {
     this.router.navigate(['/movie', id]);

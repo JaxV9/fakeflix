@@ -28,7 +28,7 @@
     <p class="fx-error" role="alert">Impossible de charger les films pour le moment.</p>
   } @else {
     <app-hero [movies]="heroMovies()" (infoClick)="openMovie($event)" />
-    <app-trending-carousel />
+    <app-carousel title="Tendances" [movies]="trending()" />
     <app-movies-type-carousel />
   }
 </main>

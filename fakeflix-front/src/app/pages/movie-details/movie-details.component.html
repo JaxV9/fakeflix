@@ -61,3 +61,7 @@
     </div>
   }
 </main>
+
+@if (sameGenreMovies().length) {
+  <app-carousel class="same-genre" title="Découvrez d'autres films du même genre" [movies]="sameGenreMovies()" />
+}

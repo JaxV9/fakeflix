@@ -84,3 +84,8 @@ app-skeleton.line-text { width: 560px; height: 14px; }
   .poster, app-skeleton.poster-skeleton { width: 200px; height: auto; }
   .info { padding-top: 0; }
 }
+
+.same-genre {
+  display: block;
+  padding-bottom: var(--fx-space-16);
+}

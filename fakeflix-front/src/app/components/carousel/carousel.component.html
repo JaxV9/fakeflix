@@ -1,7 +1,7 @@
 <section class="fx-carousel">
-  <h2 class="fx-h2 fx-carousel-title">Tendances</h2>
+  <h2 class="fx-h2 fx-carousel-title">{{ title() }}</h2>
   <div class="fx-carousel-row">
-    @for (movie of trending(); track movie.id) {
+    @for (movie of movies(); track movie.id) {
     <app-poster-card [title]="movie.title" [posterUrl]="movie.posterMediumPath" [rating]="movie.vote_average"
       [year]="year(movie.release_date)" (click)="openMovie(movie.id)" (keydown.enter)="openMovie(movie.id)"
       (infoClick)="openMovie(movie.id)" />
