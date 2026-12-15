@@ -14,6 +14,7 @@ import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 @RequestMapping("/api/movies")
@@ -42,6 +43,13 @@ public class MovieController {
             @PathVariable int id,
             @PathVariable Lang lang) {
         return movieService.getMovieDetails(id, lang);
+    }
+
+    @GetMapping("/discover/{typeId}/{lang}")
+    public MoviesSumListDto getMethodName(
+            @PathVariable int typeId,
+            @PathVariable Lang lang) {
+        return movieService.getDiscoverMovies(typeId, lang);
     }
 
 }

@@ -22,10 +22,8 @@ public class MovieService {
         this.tmdbClient = tmdbClient;
     }
 
-    @Cacheable("MoviesList")
-    public MoviesSumListDto getWeekTrendingMovies(Period period, Lang lang) {
-        MoviesSumTmdbListDto response = tmdbClient.getWeekTrendingMovies(period, lang);
-        List<MovieSumDto> updatedResults = response.results().stream()
+    private List<MovieSumDto> transormMovieTmdbToClassic(MoviesSumTmdbListDto moviesSumTmdbListDto) {
+        return moviesSumTmdbListDto.results().stream()
                 .map(movie -> new MovieSumDto(
                         movie.adult(),
                         "https://image.tmdb.org/t/p/w300" + movie.backdropPath(),
@@ -50,7 +48,12 @@ public class MovieService {
                         movie.voteCount(),
                         movie.mediaType()))
                 .toList();
+    }
 
+    @Cacheable("MoviesList")
+    public MoviesSumListDto getWeekTrendingMovies(Period period, Lang lang) {
+        MoviesSumTmdbListDto response = tmdbClient.getWeekTrendingMovies(period, lang);
+        List<MovieSumDto> updatedResults = transormMovieTmdbToClassic(response);
         return new MoviesSumListDto(response.page(), updatedResults);
     }
 
@@ -62,5 +65,12 @@ public class MovieService {
     @Cacheable("MovieDetails")
     public MovieDetailsTmdbDto getMovieDetails(int id, Lang lang) {
         return tmdbClient.getMovieDetails(id, lang);
+    }
+
+    @Cacheable("DiscoverMovies")
+    public MoviesSumListDto getDiscoverMovies(int typeId, Lang lang) {
+        MoviesSumTmdbListDto response = tmdbClient.getDiscoverMovies(typeId, lang);
+        List<MovieSumDto> updatedResults = transormMovieTmdbToClassic(response);
+        return new MoviesSumListDto(response.page(), updatedResults);
     }
 }
