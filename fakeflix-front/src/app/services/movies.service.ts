@@ -10,6 +10,7 @@ export class MoviesService {
 
   readonly trending = this.facade.trendingMovies;
   readonly moviesType = this.facade.moviesType;
+  readonly discoverMovies = this.facade.discoverMovies;
   readonly movieDetails = this.facade.movieDetails;
   readonly loading = this.facade.loading;
   readonly error = this.facade.error;
@@ -24,6 +25,10 @@ export class MoviesService {
 
   loadMoviesType() {
     this.facade.loadMoviesType('fr');
+  }
+
+  loadDiscoverMovies(typeId: number) {
+    this.facade.loadDiscoverMovies(typeId, 'fr');
   }
 
   loadMovieDetails(id: number) {

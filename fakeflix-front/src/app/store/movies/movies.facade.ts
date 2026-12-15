@@ -12,6 +12,7 @@ export class MoviesFacade {
 
   readonly trendingMovies = this.store.selectSignal(moviesFeature.selectTrending);
   readonly moviesType = this.store.selectSignal(moviesFeature.selectMoviesType);
+  readonly discoverMovies = this.store.selectSignal(moviesFeature.selectDiscover);
   readonly movieDetails = this.store.selectSignal(moviesFeature.selectMovieDetails);
   readonly loading = this.store.selectSignal(moviesFeature.selectLoading);
   readonly error = this.store.selectSignal(moviesFeature.selectError);
@@ -22,6 +23,10 @@ export class MoviesFacade {
 
   loadMoviesType(lang: Lang): void {
     this.store.dispatch(MoviesActions.loadMoviesType({ lang }));
+  }
+
+  loadDiscoverMovies(typeId: number, lang: Lang): void {
+    this.store.dispatch(MoviesActions.loadDiscoverMovies({ typeId, lang }));
   }
 
   loadMovieDetails(id: number, lang: Lang): void {

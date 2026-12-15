@@ -5,6 +5,8 @@ import { MoviesActions } from './movies.actions';
 export interface MoviesState {
   trending: MovieSummary[];
   moviesType: MovieType[];
+  // Discover results, keyed by genre id
+  discover: Record<number, MovieSummary[]>;
   movieDetails: MovieDetails | null;
   loading: boolean;
   error: string | null;
@@ -13,6 +15,7 @@ export interface MoviesState {
 const initialState: MoviesState = {
   trending: [],
   moviesType: [],
+  discover: {},
   movieDetails: null,
   loading: false,
   error: null,
@@ -39,6 +42,17 @@ export const moviesFeature = createFeature({
       loading: false,
     })),
     on(MoviesActions.loadMoviesTypeFailure, (state, { error }): MoviesState => ({
+      ...state,
+      loading: false,
+      error,
+    })),
+    on(MoviesActions.loadDiscoverMovies, (state): MoviesState => ({ ...state, loading: true, error: null })),
+    on(MoviesActions.loadDiscoverMoviesSuccess, (state, { typeId, results }): MoviesState => ({
+      ...state,
+      discover: { ...state.discover, [typeId]: results },
+      loading: false,
+    })),
+    on(MoviesActions.loadDiscoverMoviesFailure, (state, { error }): MoviesState => ({
       ...state,
       loading: false,
       error,

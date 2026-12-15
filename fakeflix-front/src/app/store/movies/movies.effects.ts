@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { catchError, map, of, switchMap } from 'rxjs';
+import { catchError, map, mergeMap, of, switchMap } from 'rxjs';
 import { HttpService } from '../../services/http.service';
 import { MoviesActions } from './movies.actions';
 
@@ -36,6 +36,21 @@ export class MoviesEffects {
           ))),
           catchError((error) => {
             return of(MoviesActions.loadMoviesTypeFailure({ error: error?.message ?? String(error) }));
+          })
+        )
+      })
+    )
+  })
+
+  loadDiscoverMovies = createEffect(() => {
+    return this.actions$.pipe(
+      ofType(MoviesActions.loadDiscoverMovies),
+      // mergeMap: several genre carousels can load in parallel without cancelling each other
+      mergeMap((action) => {
+        return this.httpService.loadDiscoverMovies(action.typeId, action.lang).pipe(
+          map((response) => MoviesActions.loadDiscoverMoviesSuccess({ typeId: action.typeId, results: response.results })),
+          catchError((error) => {
+            return of(MoviesActions.loadDiscoverMoviesFailure({ error: error?.message ?? String(error) }));
           })
         )
       })
