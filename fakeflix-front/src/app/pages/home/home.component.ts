@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { MovieSummary } from '../../models/movie';
 import { MoviesService } from '../../services/movies.service';
@@ -8,6 +8,8 @@ import { PosterCardComponent } from '../../components/ui/poster-card/poster-card
 import { SkeletonComponent } from '../../components/ui/skeleton/skeleton.component';
 import { CarouselComponent } from '../../components/carousel/carousel.component';
 import { MoviesTypeCarouselComponent } from '../../components/movies-type-carousel/movies-type-carousel.component';
+
+const RANDOM_GENRES_COUNT = 3;
 
 @Component({
   selector: 'app-home',
@@ -30,6 +32,21 @@ export class HomeComponent {
 
   protected openMovie(movie: MovieSummary): void {
     this.router.navigate(['/movie', movie.id]);
+  }
+
+  protected readonly moviesHome = this.moviesService.moviesHome;
+
+  // Picked once per page load: moviesType only changes when the genres are fetched
+  protected readonly randomGenres = computed(() =>
+    [...this.moviesService.moviesType()].sort(() => Math.random() - 0.5).slice(0, RANDOM_GENRES_COUNT),
+  );
+
+  constructor() {
+    effect(() => {
+      const genres = this.randomGenres();
+      this.moviesService.setHomeGenres(genres.map((genre) => genre.id));
+      genres.forEach((genre) => this.moviesService.loadDiscoverMovies(genre.id));
+    }, { allowSignalWrites: true });
   }
 
   protected readonly skeletonPosters = Array.from({ length: 7 }, (_, i) => i);

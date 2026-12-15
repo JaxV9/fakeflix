@@ -28,7 +28,14 @@
     <p class="fx-error" role="alert">Impossible de charger les films pour le moment.</p>
   } @else {
     <app-hero [movies]="heroMovies()" (infoClick)="openMovie($event)" />
-    <app-carousel title="Tendances" [movies]="trending()" />
+    <app-carousel title="Tendances" [movies]="moviesHome().trending" />
     <app-movies-type-carousel />
+    @for (genre of randomGenres(); track genre.id) {
+      @if (moviesHome().byGenre[genre.id]; as movies) {
+        @if (movies.length) {
+          <app-carousel [title]="genre.name" [movies]="movies" />
+        }
+      }
+    }
   }
 </main>

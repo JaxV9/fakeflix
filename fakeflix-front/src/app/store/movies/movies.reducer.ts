@@ -2,11 +2,20 @@ import { createFeature, createReducer, on } from '@ngrx/store';
 import { MovieDetails, MovieSummary, MovieType } from '../../models/movie';
 import { MoviesActions } from './movies.actions';
 
+// Movies displayed on the home page, without duplicates across carousels
+export interface MoviesHome {
+  trending: MovieSummary[];
+  byGenre: Partial<Record<number, MovieSummary[]>>;
+}
+
 export interface MoviesState {
   trending: MovieSummary[];
   moviesType: MovieType[];
   // Discover results, keyed by genre id
-  discover: Record<number, MovieSummary[]>;
+  discover: Partial<Record<number, MovieSummary[]>>;
+  // Genres displayed on the home page, in display order (earlier carousels have priority)
+  homeGenreIds: number[];
+  moviesHome: MoviesHome;
   movieDetails: MovieDetails | null;
   loading: boolean;
   error: string | null;
@@ -16,17 +25,41 @@ const initialState: MoviesState = {
   trending: [],
   moviesType: [],
   discover: {},
+  homeGenreIds: [],
+  moviesHome: { trending: [], byGenre: {} },
   movieDetails: null,
   loading: false,
   error: null,
 };
+
+// A movie is kept only in the first carousel where it appears: trending first, then genres in display order
+function buildMoviesHome(state: MoviesState): MoviesHome {
+  const seen = new Set<number>();
+  const keepNew = (movies: MovieSummary[]): MovieSummary[] =>
+    movies.filter((movie) => {
+      if (seen.has(movie.id)) return false;
+      seen.add(movie.id);
+      return true;
+    });
+
+  const trending = keepNew(state.trending);
+  const byGenre: MoviesHome['byGenre'] = {};
+  for (const genreId of state.homeGenreIds) {
+    byGenre[genreId] = keepNew(state.discover[genreId] ?? []);
+  }
+  return { trending, byGenre };
+}
+
+function withMoviesHome(state: MoviesState): MoviesState {
+  return { ...state, moviesHome: buildMoviesHome(state) };
+}
 
 export const moviesFeature = createFeature({
   name: 'movies',
   reducer: createReducer(
     initialState,
     on(MoviesActions.loadTrendingMovies, (state): MoviesState => ({ ...state, loading: true, error: null })),
-    on(MoviesActions.loadTrendingMoviesSuccess, (state, { results }): MoviesState => ({
+    on(MoviesActions.loadTrendingMoviesSuccess, (state, { results }): MoviesState => withMoviesHome({
       ...state,
       trending: results,
       loading: false,
@@ -46,16 +79,14 @@ export const moviesFeature = createFeature({
       loading: false,
       error,
     })),
-    on(MoviesActions.loadDiscoverMovies, (state): MoviesState => ({ ...state, loading: true, error: null })),
-    on(MoviesActions.loadDiscoverMoviesSuccess, (state, { typeId, results }): MoviesState => ({
+    // Discover is secondary content: it must not touch the global loading/error flags that drive the page skeleton
+    on(MoviesActions.setHomeGenres, (state, { genreIds }): MoviesState => withMoviesHome({
+      ...state,
+      homeGenreIds: genreIds,
+    })),
+    on(MoviesActions.loadDiscoverMoviesSuccess, (state, { typeId, results }): MoviesState => withMoviesHome({
       ...state,
       discover: { ...state.discover, [typeId]: results },
-      loading: false,
-    })),
-    on(MoviesActions.loadDiscoverMoviesFailure, (state, { error }): MoviesState => ({
-      ...state,
-      loading: false,
-      error,
     })),
     on(MoviesActions.loadMovieDetails, (state): MoviesState => ({
       ...state,
