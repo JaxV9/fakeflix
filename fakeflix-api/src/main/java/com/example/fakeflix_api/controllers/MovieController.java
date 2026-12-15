@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.fakeflix_api.dtos.Lang;
+import com.example.fakeflix_api.dtos.MovieDetailsTmdbDto;
 import com.example.fakeflix_api.dtos.MoviesSumListDto;
 import com.example.fakeflix_api.dtos.MoviesTypeListTmdbDto;
 import com.example.fakeflix_api.dtos.Period;
@@ -13,6 +14,7 @@ import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 @RequestMapping("/api/movies")
@@ -34,6 +36,13 @@ public class MovieController {
     @GetMapping("/types/{lang}")
     public List<MoviesTypeListTmdbDto.Genres> getMoviesType(@PathVariable Lang lang) {
         return movieService.getMoviesType(lang);
+    }
+
+    @GetMapping("/movie/{id}/{lang}")
+    public MovieDetailsTmdbDto getMovieDetails(
+            @PathVariable int id,
+            @PathVariable Lang lang) {
+        return movieService.getMovieDetails(id, lang);
     }
 
 }

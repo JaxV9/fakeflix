@@ -1,6 +1,7 @@
 package com.example.fakeflix_api.external_clients;
 
 import com.example.fakeflix_api.dtos.Lang;
+import com.example.fakeflix_api.dtos.MovieDetailsTmdbDto;
 import com.example.fakeflix_api.dtos.MoviesSumTmdbListDto;
 import com.example.fakeflix_api.dtos.MoviesTypeListTmdbDto;
 import com.example.fakeflix_api.dtos.Period;
@@ -33,5 +34,13 @@ public class TmdbClient {
                 .uri("/genre/movie/list" + "?language=" + choosenLang)
                 .retrieve()
                 .body(MoviesTypeListTmdbDto.class).genres();
+    }
+
+    public MovieDetailsTmdbDto getMovieDetails(int id, Lang lang) {
+        String choosenLang = (lang == Lang.fr) ? "fr-FR" : "en-EN";
+        return tmdbRestClient.get()
+                .uri("/movie/" + String.valueOf(id) + "?language=" + choosenLang)
+                .retrieve()
+                .body(MovieDetailsTmdbDto.class);
     }
 }

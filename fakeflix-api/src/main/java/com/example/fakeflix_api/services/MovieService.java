@@ -6,6 +6,7 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import com.example.fakeflix_api.dtos.Lang;
+import com.example.fakeflix_api.dtos.MovieDetailsTmdbDto;
 import com.example.fakeflix_api.dtos.MovieSumDto;
 import com.example.fakeflix_api.dtos.MoviesSumListDto;
 import com.example.fakeflix_api.dtos.MoviesSumTmdbListDto;
@@ -53,7 +54,13 @@ public class MovieService {
         return new MoviesSumListDto(response.page(), updatedResults);
     }
 
+    @Cacheable("MoviesType")
     public List<MoviesTypeListTmdbDto.Genres> getMoviesType(Lang lang) {
         return tmdbClient.getMoviesType(lang);
+    }
+
+    @Cacheable("MovieDetails")
+    public MovieDetailsTmdbDto getMovieDetails(int id, Lang lang) {
+        return tmdbClient.getMovieDetails(id, lang);
     }
 }
