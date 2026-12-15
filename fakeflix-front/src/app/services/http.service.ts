@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { Lang, MovieSummaryList, MovieType, TrendingMoviesParams } from '../models/movie';
+import { Lang, MovieDetails, MovieSummaryList, MovieType, TrendingMoviesParams } from '../models/movie';
 
 @Injectable({
   providedIn: 'root',
@@ -21,5 +21,9 @@ export class HttpService {
 
   loadMoviesType(lang: Lang): Observable<MovieType[]> {
     return this.get<MovieType[]>(`/api/movies/types/${lang}`);
+  }
+
+  loadMovieDetails(id: number, lang: Lang): Observable<MovieDetails> {
+    return this.get<MovieDetails>(`/api/movies/movie/${id}/${lang}`);
   }
 }

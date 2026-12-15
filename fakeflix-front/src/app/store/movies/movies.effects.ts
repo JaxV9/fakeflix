@@ -42,4 +42,18 @@ export class MoviesEffects {
     )
   })
 
+  loadMovieDetails = createEffect(() => {
+    return this.actions$.pipe(
+      ofType(MoviesActions.loadMovieDetails),
+      switchMap((action) => {
+        return this.httpService.loadMovieDetails(action.id, action.lang).pipe(
+          map((movie) => MoviesActions.loadMovieDetailsSuccess({ movie })),
+          catchError((error) => {
+            return of(MoviesActions.loadMovieDetailsFailure({ error: error?.message ?? String(error) }));
+          })
+        )
+      })
+    )
+  })
+
 }

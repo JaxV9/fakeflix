@@ -1,5 +1,5 @@
 import { createActionGroup, props } from '@ngrx/store';
-import { Lang, MovieSummary, MovieSummaryList, MovieType, TrendingMoviesParams } from '../../models/movie';
+import { Lang, MovieDetails, MovieSummary, MovieSummaryList, MovieType, TrendingMoviesParams } from '../../models/movie';
 
 export const MoviesActions = createActionGroup({
   source: 'Movies',
@@ -10,5 +10,8 @@ export const MoviesActions = createActionGroup({
     'Load Movies Type': props<{ lang: Lang }>(),
     'Load Movies Type Success': props<{ results: MovieType[] }>(),
     'Load Movies Type Failure': props<{ error: string }>(),
+    'Load Movie Details': props<{ id: number; lang: Lang }>(),
+    'Load Movie Details Success': props<{ movie: MovieDetails }>(),
+    'Load Movie Details Failure': props<{ error: string }>(),
   },
 });
