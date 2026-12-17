@@ -11,28 +11,21 @@
 
   --fx-text-primary: #f4f4f8;
   --fx-text-secondary: #a3a3b8;
-  --fx-text-muted: #6e6e85;
+  --fx-text-muted: #8a8aa0;
   --fx-text-on-accent: #ffffff;
 
-  --fx-accent-default: #7c5cff;
-  --fx-accent-hover: #937aff;
-  --fx-accent-pressed: #6746e6;
+  --fx-accent-default: #7350f5;
+  --fx-accent-hover: #6746e6;
+  --fx-accent-pressed: #5a3bd0;
   --fx-accent-disabled: #3a3560;
 
   --fx-status-danger: #ff6b7a;
   --fx-status-success: #3ddc97;
   --fx-status-rating: #ffc857;
 
-  --fx-gradient-poster: linear-gradient(165deg, #4a3d9f 0%, #1a1738 55%, var(--fx-bg-base) 100%);
-  --fx-gradient-thumb: linear-gradient(165deg, #1f6a86 0%, #12222f 55%, var(--fx-bg-base) 100%);
-  --fx-gradient-episode: linear-gradient(157deg, #6b3fa0 0%, #1a1a3a 71%);
-  --fx-gradient-avatar: linear-gradient(143deg, var(--fx-accent-default) 0%, #3b2a8f 71%);
-  --fx-gradient-genre-1: linear-gradient(132deg, #c4a23a 0%, #2a2410 71%);
-  --fx-gradient-genre-2: linear-gradient(132deg, #cf4d4d 0%, #2b1212 71%);
-  --fx-gradient-genre-3: linear-gradient(132deg, #4d8fcf 0%, #12202f 71%);
-  --fx-gradient-genre-4: linear-gradient(132deg, #7a8f3f 0%, #1e2410 71%);
-  --fx-gradient-genre-5: linear-gradient(132deg, #cf4db0 0%, #2b1226 71%);
-  --fx-gradient-genre-6: linear-gradient(132deg, #4b3fa8 0%, #1a1a3a 71%);
-  --fx-gradient-genre-7: linear-gradient(132deg, #0e7c86 0%, #10202b 71%);
+  /* Gradients only exist to keep text readable over images */
   --fx-gradient-scrim: linear-gradient(transparent 45%, var(--fx-bg-base) 100%);
+  --fx-gradient-navbar: linear-gradient(to bottom, rgb(15 15 20 / 0.9), transparent);
+
+  --fx-shadow-poster: 0 20px 40px rgb(0 0 0 / 0.55);
 }

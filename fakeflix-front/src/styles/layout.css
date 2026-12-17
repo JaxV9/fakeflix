@@ -5,13 +5,16 @@
   --fx-space-4: 16px;
   --fx-space-6: 24px;
   --fx-space-8: 32px;
+  --fx-space-10: 40px;
   --fx-space-12: 48px;
   --fx-space-16: 64px;
 
-  --fx-radius-sm: 6px;
-  --fx-radius-md: 10px;
-  --fx-radius-lg: 16px;
+  --fx-radius-sm: 4px;
+  --fx-radius-md: 6px;
+  --fx-radius-lg: 10px;
   --fx-radius-full: 999px;
+
+  --fx-tab-bar-height: 72px;
 }
 
 /* Horizontal page margin shared by every section, narrower on mobile */

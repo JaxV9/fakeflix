@@ -10,9 +10,16 @@ main {
   padding: var(--fx-space-8) var(--fx-page-gutter) var(--fx-space-16);
 }
 
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--fx-space-3);
+}
+
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: var(--fx-space-6);
 }
 

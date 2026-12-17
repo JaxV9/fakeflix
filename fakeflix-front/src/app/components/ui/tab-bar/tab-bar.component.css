@@ -1,7 +1,7 @@
 /* Positioning is left to the host page */
 :host {
   display: block;
-  height: 90px;
+  height: var(--fx-tab-bar-height);
   background: var(--fx-bg-surface);
 }
 
@@ -9,14 +9,13 @@ nav {
   display: grid;
   grid-auto-columns: 1fr;
   grid-auto-flow: column;
-  padding: var(--fx-space-3) var(--fx-space-2) 0;
+  padding: var(--fx-space-2) var(--fx-space-2) 0;
 }
 
 a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--fx-space-1);
   padding: var(--fx-space-1) 0;
   font: var(--fx-font-caption);
   letter-spacing: var(--fx-tracking-caption);
@@ -24,7 +23,9 @@ a {
   text-decoration: none;
 }
 
-a.is-active { color: var(--fx-accent-default); }
+.soon { font-size: 0.625rem; }
+
+a.is-active { color: var(--fx-text-primary); }
 
 @media (min-width: 768px) {
   :host { display: none; }

@@ -51,19 +51,12 @@
     linear-gradient(to right, var(--fx-bg-base) 0%, transparent 70%);
 }
 
-/* Text column of a hero: eyebrow, title, meta line, overview, actions */
+/* Text column of a hero: title, meta line, overview, actions */
 .fx-hero-info {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--fx-space-4);
-}
-
-.fx-eyebrow {
-  font: var(--fx-font-overline);
-  letter-spacing: var(--fx-tracking-overline);
-  text-transform: uppercase;
-  color: var(--fx-accent-default);
 }
 
 .fx-hero-title {
@@ -102,5 +95,18 @@
 
 .fx-error {
   padding: var(--fx-space-16) var(--fx-page-gutter);
+  color: var(--fx-text-secondary);
+}
+
+/* Navbar laid over a backdrop image; the element selector overrides the navbar's own background */
+app-navbar.fx-navbar-overlay {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  background: var(--fx-gradient-navbar);
+}
+
+.fx-note {
+  font: var(--fx-font-body-sm);
   color: var(--fx-text-secondary);
 }

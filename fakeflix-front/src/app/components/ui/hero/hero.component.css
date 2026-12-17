@@ -31,9 +31,29 @@
   overflow: hidden;
 }
 
+.controls {
+  position: absolute;
+  bottom: var(--fx-space-4);
+  left: var(--fx-page-gutter);
+  display: flex;
+  align-items: center;
+  gap: var(--fx-space-2);
+}
+
+/* 24px high click target around a thin bar */
+.step {
+  width: 32px;
+  height: 24px;
+  padding: 11px 0;
+  border: 0;
+  background: var(--fx-border-strong) content-box;
+  cursor: pointer;
+}
+
+.step.current { background: var(--fx-text-primary) content-box; }
+
 @media (max-width: 767px) {
-  :host { height: 480px; }
-  .slide { padding-bottom: var(--fx-space-8); }
+  :host { height: 520px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

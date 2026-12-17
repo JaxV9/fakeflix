@@ -32,6 +32,8 @@
 
 .search:focus-within { border-color: var(--fx-accent-default); }
 
+input:disabled { cursor: not-allowed; }
+
 input {
   min-width: 0;
   flex: 1;
@@ -43,12 +45,6 @@ input {
 }
 
 input::placeholder { color: var(--fx-text-muted); }
-
-.profile {
-  display: flex;
-  align-items: center;
-  gap: var(--fx-space-2);
-}
 
 .mobile { display: none !important; }
 

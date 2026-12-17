@@ -1,0 +1,13 @@
+@media (max-width: 767px) {
+  /* Keeps the end of the page above the fixed tab bar */
+  :host {
+    display: block;
+    padding-bottom: var(--fx-tab-bar-height);
+  }
+
+  app-tab-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 2;
+  }
+}

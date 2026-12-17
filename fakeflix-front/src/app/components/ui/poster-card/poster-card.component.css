@@ -1,49 +1,53 @@
 :host {
+  --card-width: 160px;
   position: relative;
-  display: flex;
-  align-items: flex-end;
-  width: 200px;
+  display: block;
+  width: var(--card-width);
+  transition: transform 0.2s ease;
+}
+
+:host([data-size='lg']) { --card-width: 240px; }
+
+@media (max-width: 767px) {
+  :host { --card-width: 136px; }
+  :host([data-size='lg']) { --card-width: 200px; }
+}
+
+.link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.poster {
+  display: block;
   aspect-ratio: 2 / 3;
   overflow: hidden;
   border: 2px solid transparent;
   border-radius: var(--fx-radius-md);
-  background: var(--fx-gradient-poster) padding-box;
-  transition: transform 0.2s ease;
+  background: var(--fx-bg-elevated) padding-box;
 }
 
-:host([data-genre-color]) { cursor: pointer; }
-:host([data-genre-color='1']) { background: var(--fx-gradient-genre-1) padding-box; }
-:host([data-genre-color='2']) { background: var(--fx-gradient-genre-2) padding-box; }
-:host([data-genre-color='3']) { background: var(--fx-gradient-genre-3) padding-box; }
-:host([data-genre-color='4']) { background: var(--fx-gradient-genre-4) padding-box; }
-:host([data-genre-color='5']) { background: var(--fx-gradient-genre-5) padding-box; }
-:host([data-genre-color='6']) { background: var(--fx-gradient-genre-6) padding-box; }
-:host([data-genre-color='7']) { background: var(--fx-gradient-genre-7) padding-box; }
-
 img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.content, .content2 {
-  position: relative;
-  width: 100%;
-  padding: 48px var(--fx-space-3) var(--fx-space-3);
-  background: var(--fx-gradient-scrim);
+h3 {
+  display: -webkit-box;
+  margin-top: var(--fx-space-2);
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font: var(--fx-font-label);
 }
-
-h3 { font: var(--fx-font-h3); }
-
-.extra { display: none; }
 
 .meta {
   display: flex;
   align-items: center;
-  gap: var(--fx-space-1);
-  margin: var(--fx-space-1) 0 var(--fx-space-2);
+  gap: var(--fx-space-2);
   font: var(--fx-font-caption);
   letter-spacing: var(--fx-tracking-caption);
   color: var(--fx-text-secondary);
@@ -51,7 +55,17 @@ h3 { font: var(--fx-font-h3); }
 
 .star { color: var(--fx-status-rating); }
 .rating { color: var(--fx-text-primary); }
-.actions { display: flex; gap: var(--fx-space-2); }
+
+/* Laid over the bottom of the poster, whose height is 1.5 times the card width */
+.actions {
+  position: absolute;
+  top: calc(var(--card-width) * 1.5 - 40px);
+  left: var(--fx-space-2);
+  display: flex;
+  gap: var(--fx-space-2);
+  opacity: 0;
+  pointer-events: none;
+}
 
 :host(:hover),
 :host(:focus-within) {
@@ -59,13 +73,15 @@ h3 { font: var(--fx-font-h3); }
   transform: scale(1.05);
 }
 
-/* Accent border for keyboard focus only, never on mouse hover */
-:host(:focus-visible) {
-  border-color: var(--fx-accent-default);
-  outline: none; /* the accent border already shows focus */
+:host(:hover) .actions,
+:host(:focus-within) .actions {
+  opacity: 1;
+  pointer-events: auto;
 }
-:host(:hover) .extra,
-:host(:focus-within) .extra { display: block; }
+
+/* Accent border for keyboard focus only, never on mouse hover */
+.link:focus-visible { outline: none; }
+.link:focus-visible .poster { border-color: var(--fx-accent-default); }
 
 @media (prefers-reduced-motion: reduce) {
   :host { transition: none; }

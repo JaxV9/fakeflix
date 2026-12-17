@@ -1,5 +1,5 @@
-import { Component, inject, input } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { MovieSummary } from '../../models/movie';
 import { PosterCardComponent } from '../ui/poster-card/poster-card.component';
 import { SeeAllLinkComponent } from '../ui/see-all-link/see-all-link.component';
@@ -11,16 +11,11 @@ import { SeeAllLinkComponent } from '../ui/see-all-link/see-all-link.component';
   templateUrl: './carousel.component.html'
 })
 export class CarouselComponent {
-  private router = inject(Router);
-
   readonly title = input.required<string>();
   readonly movies = input.required<MovieSummary[]>();
   // The "Voir plus" link is only displayed when a target is given
   readonly seeAllLink = input<string>();
-
-  protected openMovie(id: number): void {
-    this.router.navigate(['/movie', id]);
-  }
+  readonly size = input<'md' | 'lg'>('md');
 
   protected year(releaseDate: string): string | null {
     return releaseDate ? releaseDate.slice(0, 4) : null;

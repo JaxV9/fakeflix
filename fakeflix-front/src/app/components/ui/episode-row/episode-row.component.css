@@ -24,7 +24,7 @@
   height: 90px;
   overflow: hidden;
   border-radius: var(--fx-radius-sm);
-  background: var(--fx-gradient-episode);
+  background: var(--fx-bg-elevated);
 }
 
 img {

@@ -19,13 +19,13 @@
   transform: translateX(-50%);
 }
 
-:host(:hover) { color: var(--fx-text-primary); }
-:host(:hover)::after { background: var(--fx-border-strong); }
+:host(:hover:not([aria-disabled])) { color: var(--fx-text-primary); }
+:host(:hover:not([aria-disabled]))::after { background: var(--fx-border-strong); }
 
 :host(.is-active) { color: var(--fx-text-primary); }
 :host(.is-active)::after { background: var(--fx-accent-default); }
 
 :host([aria-disabled='true']) {
   color: var(--fx-text-muted);
-  pointer-events: none;
+  cursor: default;
 }

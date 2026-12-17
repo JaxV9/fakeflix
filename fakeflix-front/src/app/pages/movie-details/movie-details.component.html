@@ -5,7 +5,7 @@
     }
     <div class="fx-backdrop-scrim"></div>
 
-    <app-navbar class="navbar" />
+    <app-navbar class="fx-navbar-overlay" />
 
     <div class="content">
       @if (moviesService.posterUrl(); as url) {
@@ -15,7 +15,6 @@
       }
 
       <div class="info fx-hero-info">
-        <p class="fx-eyebrow">Film</p>
         <h1 class="fx-hero-title">{{ movie.title }}</h1>
 
         <p class="fx-meta">
@@ -32,7 +31,7 @@
         @if (movie.genres.length) {
           <ul class="genres">
             @for (genre of movie.genres; track genre.id) {
-              <li class="genre">{{ genre.name }}</li>
+              <li><a class="genre" [routerLink]="['/movies', genre.id]">{{ genre.name }}</a></li>
             }
           </ul>
         }
@@ -40,20 +39,20 @@
         <p class="fx-overview overview">{{ movie.overview }}</p>
 
         <div class="fx-actions">
-          <button appButton type="button" icon="play">Lecture</button>
-          <button appButton type="button" variant="secondary" icon="plus">Ajouter à ma liste</button>
+          <button appButton type="button" icon="play" disabled>Lecture</button>
+          <button appButton type="button" variant="secondary" icon="plus" disabled>Ajouter à ma liste</button>
         </div>
+        <p class="fx-note">Lecture et liste bientôt disponibles.</p>
       </div>
     </div>
   } @else if (moviesService.error()) {
-    <app-navbar class="navbar" />
+    <app-navbar class="fx-navbar-overlay" />
     <p class="fx-error error" role="alert">Impossible de charger la fiche du film pour le moment.</p>
   } @else {
-    <app-navbar class="navbar" />
+    <app-navbar class="fx-navbar-overlay" />
     <div class="content" aria-busy="true" aria-label="Chargement">
       <app-skeleton class="poster-skeleton" />
       <div class="info fx-hero-info">
-        <app-skeleton class="line-eyebrow" />
         <app-skeleton class="line-title" />
         <app-skeleton class="line-text" />
         <app-skeleton class="line-text" />
@@ -63,5 +62,6 @@
 </main>
 
 @if (moviesService.sameGenreMovies().length) {
-  <app-carousel class="same-genre" title="Découvrez d'autres films du même genre" [movies]="moviesService.sameGenreMovies()" />
+  <app-carousel class="same-genre" title="Dans le même genre" [movies]="moviesService.sameGenreMovies()"
+    [seeAllLink]="'/movies/' + moviesService.movie()?.genres?.[0]?.id" />
 }

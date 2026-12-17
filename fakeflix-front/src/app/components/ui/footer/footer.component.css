@@ -18,6 +18,12 @@
 
 p { margin: 0; }
 
+/* Takes its own line under the credits */
+.attribution {
+  flex-basis: 100%;
+  text-align: center;
+}
+
 .links {
   display: flex;
   gap: var(--fx-space-4);

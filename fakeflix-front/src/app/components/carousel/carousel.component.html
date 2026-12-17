@@ -8,8 +8,7 @@
   <div class="fx-carousel-row">
     @for (movie of movies(); track movie.id) {
     <app-poster-card [title]="movie.title" [posterUrl]="movie.posterMediumPath" [rating]="movie.vote_average"
-      [year]="year(movie.release_date)" (click)="openMovie(movie.id)" (keydown.enter)="openMovie(movie.id)"
-      (infoClick)="openMovie(movie.id)" />
+      [year]="year(movie.release_date)" [link]="'/movie/' + movie.id" [size]="size()" />
     }
   </div>
 </section>

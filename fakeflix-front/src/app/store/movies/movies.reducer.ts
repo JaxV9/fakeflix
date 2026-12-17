@@ -11,14 +11,11 @@ export interface MoviesHome {
 export interface MoviesState {
   trending: MovieSummary[];
   moviesType: MovieType[];
-  // Discover results, keyed by genre id
   discover: Partial<Record<number, MovieSummary[]>>;
-  // Last discover page loaded, keyed by genre id
   discoverPages: Partial<Record<number, number>>;
-  // Genres displayed on the home page, in display order (earlier carousels have priority)
+  discoverErrors: Partial<Record<number, boolean>>;
   homeGenreIds: number[];
   moviesHome: MoviesHome;
-  // Details of every movie loaded so far
   moviesDetails: MovieDetails[];
   loading: boolean;
   error: string | null;
@@ -29,6 +26,7 @@ const initialState: MoviesState = {
   moviesType: [],
   discover: {},
   discoverPages: {},
+  discoverErrors: {},
   homeGenreIds: [],
   moviesHome: { trending: [], byGenre: {} },
   moviesDetails: [],
@@ -93,6 +91,14 @@ export const moviesFeature = createFeature({
     on(MoviesActions.setHomeGenres, (state, { genreIds }): MoviesState => withMoviesHome({
       ...state,
       homeGenreIds: genreIds,
+    })),
+    on(MoviesActions.loadDiscoverMovies, (state, { typeId }): MoviesState => ({
+      ...state,
+      discoverErrors: { ...state.discoverErrors, [typeId]: false },
+    })),
+    on(MoviesActions.loadDiscoverMoviesFailure, (state, { typeId }): MoviesState => ({
+      ...state,
+      discoverErrors: { ...state.discoverErrors, [typeId]: true },
     })),
     on(MoviesActions.loadDiscoverMoviesSuccess, (state, { typeId, page, results }): MoviesState => withMoviesHome({
       ...state,

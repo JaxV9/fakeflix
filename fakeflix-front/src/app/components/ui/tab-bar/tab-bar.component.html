@@ -1,9 +1,17 @@
 <nav aria-label="Navigation principale">
   @for (item of items(); track item.path) {
-    <a [routerLink]="item.path" routerLinkActive="is-active" ariaCurrentWhenActive="page"
-      [routerLinkActiveOptions]="{ exact: item.path === '/' }">
-      <app-icon [name]="item.icon" [size]="22" />
-      {{ item.label }}
-    </a>
+    @if (item.disabled) {
+      <a aria-disabled="true">
+        <app-icon [name]="item.icon" [size]="22" />
+        {{ item.label }}
+        <span class="soon">Bientôt</span>
+      </a>
+    } @else {
+      <a [routerLink]="item.path" routerLinkActive="is-active" ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: item.path === '/' }">
+        <app-icon [name]="item.icon" [size]="22" />
+        {{ item.label }}
+      </a>
+    }
   }
 </nav>

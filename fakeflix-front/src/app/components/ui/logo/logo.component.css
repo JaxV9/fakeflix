@@ -25,5 +25,3 @@
 }
 
 :host(.is-small) .word { font-size: 1.375rem; letter-spacing: -0.9px; }
-
-.accent { color: var(--fx-accent-default); }

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, input, OnChanges, viewChild } from '@angular/core';
-import { Router } from '@angular/router';
+import { ButtonComponent } from '../../components/ui/button/button.component';
 import { NavbarComponent } from '../../components/ui/navbar/navbar.component';
 import { PosterCardComponent } from '../../components/ui/poster-card/poster-card.component';
 import { SkeletonComponent } from '../../components/ui/skeleton/skeleton.component';
@@ -8,14 +8,13 @@ import { MoviesService } from '../../services/movies.service';
 @Component({
   selector: 'app-genre-movies',
   standalone: true,
-  imports: [NavbarComponent, PosterCardComponent, SkeletonComponent],
+  imports: [ButtonComponent, NavbarComponent, PosterCardComponent, SkeletonComponent],
   templateUrl: './genre-movies.component.html',
   styleUrl: './genre-movies.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GenreMoviesComponent implements OnChanges {
   readonly moviesService = inject(MoviesService);
-  private router = inject(Router);
 
   // Bound from the :typeId route param
   readonly typeId = input.required<string>();
@@ -24,6 +23,8 @@ export class GenreMoviesComponent implements OnChanges {
     () => this.moviesService.moviesType().find((type) => type.id === Number(this.typeId()))?.name,
   );
   protected readonly movies = computed(() => this.moviesService.discoverMovies()[Number(this.typeId())]);
+
+  protected readonly failed = computed(() => this.moviesService.discoverErrors()[Number(this.typeId())]);
 
   private readonly pageEnd = viewChild<ElementRef<HTMLElement>>('pageEnd');
   private readonly movieCount = computed(() => this.movies()?.length ?? 0);
@@ -56,7 +57,7 @@ export class GenreMoviesComponent implements OnChanges {
     this.moviesService.loadNextDiscoverMovies(Number(this.typeId()));
   }
 
-  protected openMovie(id: number): void {
-    this.router.navigate(['/movie', id]);
+  protected retry(): void {
+    this.moviesService.retryDiscoverMovies(Number(this.typeId()));
   }
 }

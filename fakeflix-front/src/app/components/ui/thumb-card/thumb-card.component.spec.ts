@@ -5,7 +5,7 @@ import { ThumbCardComponent } from './thumb-card.component';
 @Component({
   standalone: true,
   imports: [ThumbCardComponent],
-  template: `<button appThumbCard title="Titre · S1 É3" progress="140"></button>`,
+  template: `<button appThumbCard title="Titre S1 É3" progress="140"></button>`,
 })
 class HostComponent {}
 

@@ -50,7 +50,7 @@ export class MoviesEffects {
         return this.httpService.loadDiscoverMovies(action.typeId, action.page, action.lang).pipe(
           map((response) => MoviesActions.loadDiscoverMoviesSuccess({ typeId: action.typeId, page: response.page, results: response.results })),
           catchError((error) => {
-            return of(MoviesActions.loadDiscoverMoviesFailure({ error: error?.message ?? String(error) }));
+            return of(MoviesActions.loadDiscoverMoviesFailure({ typeId: action.typeId, error: error?.message ?? String(error) }));
           })
         )
       })

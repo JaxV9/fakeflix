@@ -1,9 +1,9 @@
-<app-navbar [class.overlay]="!moviesService.isLoading()" />
+<app-navbar [class.fx-navbar-overlay]="!moviesService.isLoading()" />
 
 <main>
+  <h1 class="fx-visually-hidden">Accueil</h1>
   @if (moviesService.isLoading()) {
     <div class="hero-skeleton" aria-busy="true" aria-label="Chargement">
-      <app-skeleton class="hero-eyebrow" />
       <app-skeleton class="hero-title" />
       <div class="hero-lines">
         <app-skeleton class="hero-line-md" />
@@ -28,7 +28,7 @@
     <p class="fx-error" role="alert">Impossible de charger les films pour le moment.</p>
   } @else {
     <app-hero [movies]="moviesService.heroMovies()" (infoClick)="openMovie($event)" />
-    <app-carousel title="Tendances" [movies]="moviesService.moviesHome().trending" />
+    <app-carousel title="Tendances" [movies]="moviesService.moviesHome().trending" size="lg" />
     <app-movies-type-carousel />
     @for (genre of moviesService.randomGenres(); track genre.id) {
       @if (moviesService.moviesHome().byGenre[genre.id]; as movies) {

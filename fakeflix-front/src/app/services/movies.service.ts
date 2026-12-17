@@ -14,6 +14,7 @@ export class MoviesService {
   readonly trending = this.facade.trendingMovies;
   readonly moviesType = this.facade.moviesType;
   readonly discoverMovies = this.facade.discoverMovies;
+  readonly discoverErrors = this.facade.discoverErrors;
   readonly moviesHome = this.facade.moviesHome;
   readonly moviesDetails = this.facade.moviesDetails;
   readonly loading = this.facade.loading;
@@ -74,6 +75,12 @@ export class MoviesService {
 
   loadNextDiscoverMovies(typeId: number) {
     this.facade.loadNextDiscoverMovies(typeId, 'fr');
+  }
+
+  // Requests the page that failed, and the genre names if they are missing too
+  retryDiscoverMovies(typeId: number) {
+    if (!this.moviesType().length) this.loadMoviesType();
+    this.loadNextDiscoverMovies(typeId);
   }
 
   selectMovie(id: number) {

@@ -4,15 +4,29 @@
   <h1 class="fx-h1">{{ genreName() ?? 'Films' }}</h1>
 
   @if (movies(); as list) {
-    <div class="grid">
-      @for (movie of list; track movie.id) {
-        <app-poster-card [title]="movie.title" [posterUrl]="movie.posterMediumPath" [rating]="movie.vote_average"
-          [year]="moviesService.formatYear(movie.release_date)" (click)="openMovie(movie.id)"
-          (keydown.enter)="openMovie(movie.id)" (infoClick)="openMovie(movie.id)" />
+    @if (list.length) {
+      <div class="grid">
+        @for (movie of list; track movie.id) {
+          <app-poster-card [title]="movie.title" [posterUrl]="movie.posterMediumPath" [rating]="movie.vote_average"
+            [year]="moviesService.formatYear(movie.release_date)" [link]="'/movie/' + movie.id" />
+        }
+      </div>
+      @if (failed()) {
+        <div class="status" role="alert">
+          <p class="fx-note">Impossible de charger la suite pour le moment.</p>
+          <button appButton type="button" variant="secondary" (click)="retry()">Réessayer</button>
+        </div>
       }
+      <!-- Reaching this element loads the next page -->
+      <div #pageEnd aria-hidden="true"></div>
+    } @else {
+      <p class="fx-note">Aucun film dans ce genre pour le moment.</p>
+    }
+  } @else if (failed()) {
+    <div class="status" role="alert">
+      <p class="fx-note">Impossible de charger les films pour le moment.</p>
+      <button appButton type="button" variant="secondary" (click)="retry()">Réessayer</button>
     </div>
-    <!-- Reaching this element loads the next page -->
-    <div #pageEnd aria-hidden="true"></div>
   } @else {
     <div class="grid" aria-busy="true" aria-label="Chargement">
       @for (i of skeletonPosters; track i) {

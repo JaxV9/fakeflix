@@ -24,4 +24,10 @@ export const routes: Routes = [
     title: 'Composants – Fakeflix',
     loadComponent: () => import('./pages/doc/doc.component').then((m) => m.DocComponent),
   },
+  {
+    path: '**',
+    title: 'Page introuvable – Fakeflix',
+    loadComponent: () =>
+      import('./pages/not-found/not-found.component').then((m) => m.NotFoundComponent),
+  },
 ];

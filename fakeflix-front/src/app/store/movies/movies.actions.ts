@@ -13,7 +13,7 @@ export const MoviesActions = createActionGroup({
     'Set Home Genres': props<{ genreIds: number[] }>(),
     'Load Discover Movies': props<{ typeId: number; page: number; lang: Lang }>(),
     'Load Discover Movies Success': props<{ typeId: number; page: number; results: MovieSummary[] }>(),
-    'Load Discover Movies Failure': props<{ error: string }>(),
+    'Load Discover Movies Failure': props<{ typeId: number; error: string }>(),
     'Load Movie Details': props<{ id: number; lang: Lang }>(),
     'Load Movie Details Success': props<{ movie: MovieDetails }>(),
     'Load Movie Details Failure': props<{ error: string }>(),

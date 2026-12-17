@@ -20,8 +20,8 @@
   overflow: hidden;
   border: 3px solid transparent;
   border-radius: var(--fx-radius-lg);
-  background: var(--fx-gradient-avatar) border-box;
-  color: var(--fx-text-on-accent);
+  background: var(--fx-bg-elevated) border-box;
+  color: var(--fx-text-primary);
 }
 
 .photo {
@@ -30,8 +30,9 @@
   object-fit: cover;
 }
 
-:host(:hover) { color: var(--fx-text-primary); }
-:host(:hover) .avatar { border-color: var(--fx-text-primary); }
+:host(:disabled) { cursor: default; }
+:host(:hover:not(:disabled)) { color: var(--fx-text-primary); }
+:host(:hover:not(:disabled)) .avatar { border-color: var(--fx-text-primary); }
 
 :host([data-size='sm']) .avatar {
   width: 36px;

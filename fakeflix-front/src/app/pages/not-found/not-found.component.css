@@ -1,0 +1,12 @@
+:host {
+  display: block;
+  min-height: 70vh;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--fx-space-4);
+  padding: var(--fx-space-12) var(--fx-page-gutter);
+}

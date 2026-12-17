@@ -8,22 +8,36 @@
     <div class="fx-backdrop-scrim"></div>
 
     <div class="content fx-hero-info">
-      <p class="fx-eyebrow">Film · Tendance</p>
-      <h1 class="fx-hero-title">{{ movie.title }}</h1>
+      <h2 class="fx-hero-title">{{ movie.title }}</h2>
       <p class="fx-meta">
         <app-icon class="fx-meta-star" name="star" [size]="16" />
         <span class="fx-meta-rating">{{ rating(movie.vote_average) }}</span>
         @if (year(movie.release_date); as releaseYear) {
           <span>{{ releaseYear }}</span>
         }
+        <span>Tendance du jour</span>
       </p>
       <p class="fx-overview overview">{{ movie.overview }}</p>
       <div class="fx-actions">
-        <button appButton type="button" icon="play" (click)="playClick.emit(movie)">Lecture</button>
+        <button appButton type="button" icon="play" disabled (click)="playClick.emit(movie)">Lecture</button>
         <button appButton type="button" variant="secondary" icon="info" (click)="infoClick.emit(movie)">
           Plus d’infos
         </button>
       </div>
+      <p class="fx-note">Lecture bientôt disponible.</p>
     </div>
   </article>
+}
+
+@if (movies().length > 1) {
+  <div class="controls">
+    <button appIconButton type="button" size="sm" [icon]="paused() ? 'play' : 'pause'"
+      [attr.aria-label]="paused() ? 'Reprendre le défilement' : 'Mettre le défilement en pause'"
+      (click)="paused.set(!paused())"></button>
+    @for (movie of movies(); track movie.id; let i = $index) {
+      <button type="button" class="step" [class.current]="i === activeIndex()"
+        [attr.aria-label]="'Afficher ' + movie.title" [attr.aria-current]="i === activeIndex() ? 'true' : null"
+        (click)="show(i)"></button>
+    }
+  </div>
 }

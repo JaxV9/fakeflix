@@ -67,7 +67,7 @@
   {
     "id": "poster-card",
     "name": "PosterCard",
-    "description": "Affiche d'un film ou d'une série. Au survol ou au focus, elle montre ses informations et ses actions."
+    "description": "Affiche d'un film ou d'une série, avec son titre et sa note. Elle mène à la fiche et montre ses actions au survol ou au focus."
   },
   {
     "id": "thumb-card",

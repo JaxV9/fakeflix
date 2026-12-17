@@ -18,7 +18,7 @@ h1, h2, h3, p {
 }
 
 :focus-visible {
-  outline: 2px solid var(--fx-accent-hover);
+  outline: 2px solid var(--fx-accent-default);
   outline-offset: 2px;
 }
 

@@ -1,0 +1,17 @@
+.genre {
+  display: flex;
+  align-items: flex-end;
+  width: 180px;
+  height: 88px;
+  padding: var(--fx-space-3) var(--fx-space-4);
+  border: 1px solid var(--fx-border-default);
+  border-radius: var(--fx-radius-md);
+  background: var(--fx-bg-surface);
+  color: var(--fx-text-primary);
+  text-decoration: none;
+}
+
+.genre:hover {
+  border-color: var(--fx-border-strong);
+  background: var(--fx-bg-elevated);
+}

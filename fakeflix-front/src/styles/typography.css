@@ -10,14 +10,12 @@
   --fx-font-label: 500 0.875rem/1.25rem var(--fx-font-family);
   --fx-font-button: 600 0.9375rem/1.25rem var(--fx-font-family);
   --fx-font-caption: 400 0.75rem/1rem var(--fx-font-family);
-  --fx-font-overline: 600 0.6875rem/1rem var(--fx-font-family);
 
   /* The `font` shorthand does not cover letter-spacing */
   --fx-tracking-display: -1px;
   --fx-tracking-h1: -0.5px;
   --fx-tracking-h2: -0.25px;
   --fx-tracking-caption: 0.2px;
-  --fx-tracking-overline: 1.2px;
 }
 
 .fx-display { font: var(--fx-font-display); letter-spacing: var(--fx-tracking-display); }
@@ -29,8 +27,3 @@
 .fx-label { font: var(--fx-font-label); }
 .fx-button-text { font: var(--fx-font-button); }
 .fx-caption { font: var(--fx-font-caption); letter-spacing: var(--fx-tracking-caption); }
-.fx-overline {
-  font: var(--fx-font-overline);
-  letter-spacing: var(--fx-tracking-overline);
-  text-transform: uppercase;
-}

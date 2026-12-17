@@ -4,7 +4,6 @@ import { MovieSummary } from '../../models/movie';
 import { MoviesService } from '../../services/movies.service';
 import { HeroComponent } from '../../components/ui/hero/hero.component';
 import { NavbarComponent } from '../../components/ui/navbar/navbar.component';
-import { PosterCardComponent } from '../../components/ui/poster-card/poster-card.component';
 import { SkeletonComponent } from '../../components/ui/skeleton/skeleton.component';
 import { CarouselComponent } from '../../components/carousel/carousel.component';
 import { MoviesTypeCarouselComponent } from '../../components/movies-type-carousel/movies-type-carousel.component';
@@ -12,7 +11,7 @@ import { MoviesTypeCarouselComponent } from '../../components/movies-type-carous
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [HeroComponent, NavbarComponent, SkeletonComponent, CarouselComponent, MoviesTypeCarouselComponent, PosterCardComponent],
+  imports: [HeroComponent, NavbarComponent, SkeletonComponent, CarouselComponent, MoviesTypeCarouselComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
