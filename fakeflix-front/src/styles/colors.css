@@ -1,31 +1,31 @@
 :root {
   color-scheme: dark;
 
-  --fx-bg-base: #0f0f14;
-  --fx-bg-surface: #17171f;
-  --fx-bg-elevated: #20202b;
-  --fx-bg-skeleton: #262633;
+  --fx-bg-base: #121110;
+  --fx-bg-surface: #1f1d1a;
+  --fx-bg-elevated: #292621;
+  --fx-bg-skeleton: #332f29;
 
-  --fx-border-default: #2e2e3d;
-  --fx-border-strong: #4a4a60;
+  --fx-border-default: #36322b;
+  --fx-border-strong: #57503f;
 
-  --fx-text-primary: #f4f4f8;
-  --fx-text-secondary: #a3a3b8;
-  --fx-text-muted: #8a8aa0;
-  --fx-text-on-accent: #ffffff;
+  --fx-text-primary: #f3ede2;
+  --fx-text-secondary: #bdb5a6;
+  --fx-text-muted: #8a8273;
+  --fx-text-on-accent: #121110;
 
-  --fx-accent-default: #7350f5;
-  --fx-accent-hover: #6746e6;
-  --fx-accent-pressed: #5a3bd0;
-  --fx-accent-disabled: #3a3560;
+  --fx-accent-default: #dda08a;
+  --fx-accent-hover: #e6b3a0;
+  --fx-accent-pressed: #c4876f;
+  --fx-accent-disabled: #6b4f45;
 
   --fx-status-danger: #ff6b7a;
-  --fx-status-success: #3ddc97;
-  --fx-status-rating: #ffc857;
+  --fx-status-success: #8fbf95;
+  --fx-status-rating: #e9c77b;
 
   /* Gradients only exist to keep text readable over images */
   --fx-gradient-scrim: linear-gradient(transparent 45%, var(--fx-bg-base) 100%);
-  --fx-gradient-navbar: linear-gradient(to bottom, rgb(15 15 20 / 0.9), transparent);
+  --fx-gradient-navbar: linear-gradient(to bottom, rgb(18 17 16 / 0.9), transparent);
 
   --fx-shadow-poster: 0 20px 40px rgb(0 0 0 / 0.55);
 }

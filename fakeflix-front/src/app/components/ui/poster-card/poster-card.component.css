@@ -3,6 +3,7 @@
   position: relative;
   display: block;
   width: var(--card-width);
+  container-type: inline-size;
   transition: transform 0.2s ease;
 }
 
@@ -56,10 +57,10 @@ h3 {
 .star { color: var(--fx-status-rating); }
 .rating { color: var(--fx-text-primary); }
 
-/* Laid over the bottom of the poster, whose height is 1.5 times the card width */
+/* Laid over the bottom of the poster, whose height is 1.5 times the real card width (cqw) */
 .actions {
   position: absolute;
-  top: calc(var(--card-width) * 1.5 - 40px);
+  top: calc(150cqw - 40px);
   left: var(--fx-space-2);
   display: flex;
   gap: var(--fx-space-2);
