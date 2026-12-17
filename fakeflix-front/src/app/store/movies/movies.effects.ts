@@ -47,8 +47,8 @@ export class MoviesEffects {
       ofType(MoviesActions.loadDiscoverMovies),
       // mergeMap: several genre carousels can load in parallel without cancelling each other
       mergeMap((action) => {
-        return this.httpService.loadDiscoverMovies(action.typeId, action.lang).pipe(
-          map((response) => MoviesActions.loadDiscoverMoviesSuccess({ typeId: action.typeId, results: response.results })),
+        return this.httpService.loadDiscoverMovies(action.typeId, action.page, action.lang).pipe(
+          map((response) => MoviesActions.loadDiscoverMoviesSuccess({ typeId: action.typeId, page: response.page, results: response.results })),
           catchError((error) => {
             return of(MoviesActions.loadDiscoverMoviesFailure({ error: error?.message ?? String(error) }));
           })

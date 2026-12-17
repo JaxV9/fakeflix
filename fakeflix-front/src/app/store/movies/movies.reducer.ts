@@ -13,6 +13,8 @@ export interface MoviesState {
   moviesType: MovieType[];
   // Discover results, keyed by genre id
   discover: Partial<Record<number, MovieSummary[]>>;
+  // Last discover page loaded, keyed by genre id
+  discoverPages: Partial<Record<number, number>>;
   // Genres displayed on the home page, in display order (earlier carousels have priority)
   homeGenreIds: number[];
   moviesHome: MoviesHome;
@@ -26,6 +28,7 @@ const initialState: MoviesState = {
   trending: [],
   moviesType: [],
   discover: {},
+  discoverPages: {},
   homeGenreIds: [],
   moviesHome: { trending: [], byGenre: {} },
   moviesDetails: [],
@@ -49,6 +52,12 @@ function buildMoviesHome(state: MoviesState): MoviesHome {
     byGenre[genreId] = keepNew(state.discover[genreId] ?? []);
   }
   return { trending, byGenre };
+}
+
+// TMDB can return the same movie on two consecutive pages
+function appendNewMovies(current: MovieSummary[], next: MovieSummary[]): MovieSummary[] {
+  const ids = new Set(current.map((movie) => movie.id));
+  return [...current, ...next.filter((movie) => !ids.has(movie.id))];
 }
 
 function withMoviesHome(state: MoviesState): MoviesState {
@@ -85,9 +94,10 @@ export const moviesFeature = createFeature({
       ...state,
       homeGenreIds: genreIds,
     })),
-    on(MoviesActions.loadDiscoverMoviesSuccess, (state, { typeId, results }): MoviesState => withMoviesHome({
+    on(MoviesActions.loadDiscoverMoviesSuccess, (state, { typeId, page, results }): MoviesState => withMoviesHome({
       ...state,
-      discover: { ...state.discover, [typeId]: results },
+      discover: { ...state.discover, [typeId]: appendNewMovies(state.discover[typeId] ?? [], results) },
+      discoverPages: { ...state.discoverPages, [typeId]: page },
     })),
     on(MoviesActions.loadMovieDetails, (state): MoviesState => ({
       ...state,

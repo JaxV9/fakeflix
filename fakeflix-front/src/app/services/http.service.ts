@@ -23,8 +23,8 @@ export class HttpService {
     return this.get<MovieType[]>(`/api/movies/types/${lang}`);
   }
 
-  loadDiscoverMovies(typeId: number, lang: Lang): Observable<MovieSummaryList> {
-    return this.get<MovieSummaryList>(`/api/movies/discover/${typeId}/${lang}`);
+  loadDiscoverMovies(typeId: number, page: number, lang: Lang): Observable<MovieSummaryList> {
+    return this.get<MovieSummaryList>(`/api/movies/discover/${typeId}/${page}/${lang}`);
   }
 
   loadMovieDetails(id: number, lang: Lang): Observable<MovieDetails> {

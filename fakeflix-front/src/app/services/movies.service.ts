@@ -68,8 +68,12 @@ export class MoviesService {
   loadDiscoverMovies(typeId: number) {
     const movies = this.discoverMovies()[typeId]
     if (movies === undefined) {
-      this.facade.loadDiscoverMovies(typeId, 'fr');
+      this.facade.loadDiscoverMovies(typeId, 1, 'fr');
     }
+  }
+
+  loadNextDiscoverMovies(typeId: number) {
+    this.facade.loadNextDiscoverMovies(typeId, 'fr');
   }
 
   selectMovie(id: number) {
