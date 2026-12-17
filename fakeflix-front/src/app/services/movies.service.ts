@@ -1,6 +1,9 @@
-import { effect, inject, Injectable } from '@angular/core';
+import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { TrendingMoviesParams } from '../models/movie';
 import { MoviesFacade } from '../store/movies/movies.facade';
+
+const TMDB_IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
+const RANDOM_GENRES_COUNT = 3;
 
 @Injectable({
   providedIn: 'root',
@@ -12,9 +15,39 @@ export class MoviesService {
   readonly moviesType = this.facade.moviesType;
   readonly discoverMovies = this.facade.discoverMovies;
   readonly moviesHome = this.facade.moviesHome;
-  readonly movieDetails = this.facade.movieDetails;
+  readonly moviesDetails = this.facade.moviesDetails;
   readonly loading = this.facade.loading;
   readonly error = this.facade.error;
+
+  // Home page
+  readonly heroMovies = computed(() => this.trending().slice(0, 3));
+  readonly isLoading = computed(() => this.loading() || (!this.trending().length && !this.error()));
+
+  // Picked once per app load: moviesType only changes when the genres are fetched
+  readonly randomGenres = computed(() =>
+    [...this.moviesType()].sort(() => Math.random() - 0.5).slice(0, RANDOM_GENRES_COUNT),
+  );
+
+  // Movie displayed on the details page
+  private readonly selectedMovieId = signal<number | null>(null);
+
+  readonly movie = computed(() => this.moviesDetails().find((m) => m.id === this.selectedMovieId()));
+  readonly backdropUrl = computed(() => this.getImageUrl(this.movie()?.backdrop_path, 'original'));
+  readonly posterUrl = computed(() => this.getImageUrl(this.movie()?.poster_path, 'w500'));
+  readonly year = computed(() => this.formatYear(this.movie()?.release_date));
+  readonly rating = computed(() => {
+    const movie = this.movie();
+    return movie ? this.formatRating(movie.vote_average) : null;
+  });
+  readonly runtime = computed(() => this.formatRuntime(this.movie()?.runtime));
+
+  // Based on the first genre of the movie
+  readonly sameGenreMovies = computed(() => {
+    const movie = this.movie();
+    const genreId = movie?.genres[0]?.id;
+    if (genreId === undefined) return [];
+    return (this.discoverMovies()[genreId] ?? []).filter((m) => m.id !== movie?.id);
+  });
 
   private loadTrending(params: TrendingMoviesParams): void {
     this.facade.loadTrendingMovies(params);
@@ -33,17 +66,51 @@ export class MoviesService {
   }
 
   loadDiscoverMovies(typeId: number) {
-    this.facade.loadDiscoverMovies(typeId, 'fr');
+    const movies = this.discoverMovies()[typeId]
+    if (movies === undefined) {
+      this.facade.loadDiscoverMovies(typeId, 'fr');
+    }
   }
 
-  loadMovieDetails(id: number) {
-    this.facade.loadMovieDetails(id, 'fr');
+  selectMovie(id: number) {
+    this.selectedMovieId.set(id);
+    this.loadMovieDetails(id);
+  }
+
+  private loadMovieDetails(id: number) {
+    const moviesDetails = this.moviesDetails().filter((movie) => movie.id === id);
+    if (moviesDetails.length === 0) {
+      this.facade.loadMovieDetails(id, 'fr');
+    }
+  }
+
+  private getImageUrl(path: string | null | undefined, size: 'w500' | 'original'): string | null {
+    return path ? `${TMDB_IMAGE_BASE_URL}/${size}${path}` : null;
+  }
+
+  private formatYear(releaseDate: string | null | undefined): string | null {
+    return releaseDate?.slice(0, 4) || null;
+  }
+
+  private formatRating(rating: number): string {
+    return rating.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
+
+  private formatRuntime(minutes: number | null | undefined): string | null {
+    if (!minutes) return null;
+    return `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')}`;
   }
 
   constructor() {
     effect(() => {
-      this.loadDayTrending();
-      this.loadMoviesType();
+      if (this.trending().length === 0) {
+        this.loadDayTrending();
+      }
+    }, { allowSignalWrites: true })
+    effect(() => {
+      if (this.moviesType().length === 0) {
+        this.loadMoviesType();
+      }
     }, { allowSignalWrites: true })
   }
 

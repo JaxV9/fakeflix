@@ -1,6 +1,6 @@
 <main class="hero">
-  @if (movie(); as movie) {
-    @if (backdropUrl(); as url) {
+  @if (moviesService.movie(); as movie) {
+    @if (moviesService.backdropUrl(); as url) {
       <img class="fx-backdrop" [src]="url" alt="" />
     }
     <div class="fx-backdrop-scrim"></div>
@@ -8,7 +8,7 @@
     <app-navbar class="navbar" />
 
     <div class="content">
-      @if (posterUrl(); as url) {
+      @if (moviesService.posterUrl(); as url) {
         <img class="poster" [src]="url" [alt]="'Affiche de ' + movie.title" />
       } @else {
         <div class="poster poster-fallback">{{ movie.title }}</div>
@@ -20,11 +20,11 @@
 
         <p class="fx-meta">
           <app-icon class="fx-meta-star" name="star" [size]="16" />
-          <span class="fx-meta-rating">{{ rating() }}</span>
-          @if (year(); as releaseYear) {
+          <span class="fx-meta-rating">{{ moviesService.rating() }}</span>
+          @if (moviesService.year(); as releaseYear) {
             <span>{{ releaseYear }}</span>
           }
-          @if (runtime(); as duration) {
+          @if (moviesService.runtime(); as duration) {
             <span>{{ duration }}</span>
           }
         </p>
@@ -45,7 +45,7 @@
         </div>
       </div>
     </div>
-  } @else if (error()) {
+  } @else if (moviesService.error()) {
     <app-navbar class="navbar" />
     <p class="fx-error error" role="alert">Impossible de charger la fiche du film pour le moment.</p>
   } @else {
@@ -62,6 +62,6 @@
   }
 </main>
 
-@if (sameGenreMovies().length) {
-  <app-carousel class="same-genre" title="Découvrez d'autres films du même genre" [movies]="sameGenreMovies()" />
+@if (moviesService.sameGenreMovies().length) {
+  <app-carousel class="same-genre" title="Découvrez d'autres films du même genre" [movies]="moviesService.sameGenreMovies()" />
 }

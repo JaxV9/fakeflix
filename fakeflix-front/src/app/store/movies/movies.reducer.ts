@@ -16,7 +16,8 @@ export interface MoviesState {
   // Genres displayed on the home page, in display order (earlier carousels have priority)
   homeGenreIds: number[];
   moviesHome: MoviesHome;
-  movieDetails: MovieDetails | null;
+  // Details of every movie loaded so far
+  moviesDetails: MovieDetails[];
   loading: boolean;
   error: string | null;
 }
@@ -27,7 +28,7 @@ const initialState: MoviesState = {
   discover: {},
   homeGenreIds: [],
   moviesHome: { trending: [], byGenre: {} },
-  movieDetails: null,
+  moviesDetails: [],
   loading: false,
   error: null,
 };
@@ -90,13 +91,12 @@ export const moviesFeature = createFeature({
     })),
     on(MoviesActions.loadMovieDetails, (state): MoviesState => ({
       ...state,
-      movieDetails: null,
       loading: true,
       error: null,
     })),
     on(MoviesActions.loadMovieDetailsSuccess, (state, { movie }): MoviesState => ({
       ...state,
-      movieDetails: movie,
+      moviesDetails: [...state.moviesDetails.filter((m) => m.id !== movie.id), movie],
       loading: false,
     })),
     on(MoviesActions.loadMovieDetailsFailure, (state, { error }): MoviesState => ({

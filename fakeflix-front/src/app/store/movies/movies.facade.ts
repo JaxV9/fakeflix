@@ -14,7 +14,7 @@ export class MoviesFacade {
   readonly moviesType = this.store.selectSignal(moviesFeature.selectMoviesType);
   readonly discoverMovies = this.store.selectSignal(moviesFeature.selectDiscover);
   readonly moviesHome = this.store.selectSignal(moviesFeature.selectMoviesHome);
-  readonly movieDetails = this.store.selectSignal(moviesFeature.selectMovieDetails);
+  readonly moviesDetails = this.store.selectSignal(moviesFeature.selectMoviesDetails);
   readonly loading = this.store.selectSignal(moviesFeature.selectLoading);
   readonly error = this.store.selectSignal(moviesFeature.selectError);
 
