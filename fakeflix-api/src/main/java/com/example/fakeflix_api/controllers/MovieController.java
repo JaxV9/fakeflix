@@ -44,11 +44,12 @@ public class MovieController {
         return movieService.getMovieDetails(id, lang);
     }
 
-    @GetMapping("/discover/{typeId}/{lang}")
+    @GetMapping("/discover/{typeId}/{page}/{lang}")
     public MoviesSumListDto getMethodName(
             @PathVariable int typeId,
+            @PathVariable int page,
             @PathVariable Lang lang) {
-        return movieService.getDiscoverMovies(typeId, lang);
+        return movieService.getDiscoverMovies(typeId, page, lang);
     }
 
 }

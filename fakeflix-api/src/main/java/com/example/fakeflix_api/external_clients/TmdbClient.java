@@ -44,10 +44,13 @@ public class TmdbClient {
                 .body(MovieDetailsTmdbDto.class);
     }
 
-    public MoviesSumTmdbListDto getDiscoverMovies(int typeId, Lang lang) {
+    public MoviesSumTmdbListDto getDiscoverMovies(int typeId, int page, Lang lang) {
         String choosenLang = (lang == Lang.fr) ? "fr-FR" : "en-EN";
+        String params = "?language=" + choosenLang +
+                "&with_genres=" + String.valueOf(typeId) +
+                "&page=" + String.valueOf(page);
         return tmdbRestClient.get()
-                .uri("/discover/movie" + "?language=" + choosenLang + "&with_genres=" + String.valueOf(typeId))
+                .uri("/discover/movie" + params)
                 .retrieve()
                 .body(MoviesSumTmdbListDto.class);
     }
