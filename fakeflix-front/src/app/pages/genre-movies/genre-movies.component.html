@@ -1,0 +1,23 @@
+<app-navbar />
+
+<main>
+  <h1 class="fx-h1">{{ genreName() ?? 'Films' }}</h1>
+
+  @if (movies(); as list) {
+    <div class="grid">
+      @for (movie of list; track movie.id) {
+        <app-poster-card [title]="movie.title" [posterUrl]="movie.posterMediumPath" [rating]="movie.vote_average"
+          [year]="moviesService.formatYear(movie.release_date)" (click)="openMovie(movie.id)"
+          (keydown.enter)="openMovie(movie.id)" (infoClick)="openMovie(movie.id)" />
+      }
+    </div>
+    <!-- Reaching this element loads the next page -->
+    <div #pageEnd aria-hidden="true"></div>
+  } @else {
+    <div class="grid" aria-busy="true" aria-label="Chargement">
+      @for (i of skeletonPosters; track i) {
+        <app-skeleton variant="poster" />
+      }
+    </div>
+  }
+</main>

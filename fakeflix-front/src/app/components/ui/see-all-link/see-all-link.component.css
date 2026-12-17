@@ -1,0 +1,11 @@
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--fx-space-1);
+  color: var(--fx-text-primary);
+  font: var(--fx-font-h3);
+  text-decoration: none;
+}
+
+:host(:hover) { color: var(--fx-text-secondary); }

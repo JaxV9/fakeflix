@@ -7,18 +7,18 @@
   overflow: hidden;
   border: 2px solid transparent;
   border-radius: var(--fx-radius-md);
-  background: var(--fx-gradient-poster) border-box;
+  background: var(--fx-gradient-poster) padding-box;
   transition: transform 0.2s ease;
 }
 
 :host([data-genre-color]) { cursor: pointer; }
-:host([data-genre-color='1']) { background: var(--fx-gradient-genre-1) border-box; }
-:host([data-genre-color='2']) { background: var(--fx-gradient-genre-2) border-box; }
-:host([data-genre-color='3']) { background: var(--fx-gradient-genre-3) border-box; }
-:host([data-genre-color='4']) { background: var(--fx-gradient-genre-4) border-box; }
-:host([data-genre-color='5']) { background: var(--fx-gradient-genre-5) border-box; }
-:host([data-genre-color='6']) { background: var(--fx-gradient-genre-6) border-box; }
-:host([data-genre-color='7']) { background: var(--fx-gradient-genre-7) border-box; }
+:host([data-genre-color='1']) { background: var(--fx-gradient-genre-1) padding-box; }
+:host([data-genre-color='2']) { background: var(--fx-gradient-genre-2) padding-box; }
+:host([data-genre-color='3']) { background: var(--fx-gradient-genre-3) padding-box; }
+:host([data-genre-color='4']) { background: var(--fx-gradient-genre-4) padding-box; }
+:host([data-genre-color='5']) { background: var(--fx-gradient-genre-5) padding-box; }
+:host([data-genre-color='6']) { background: var(--fx-gradient-genre-6) padding-box; }
+:host([data-genre-color='7']) { background: var(--fx-gradient-genre-7) padding-box; }
 
 img {
   position: absolute;
@@ -56,9 +56,13 @@ h3 { font: var(--fx-font-h3); }
 :host(:hover),
 :host(:focus-within) {
   z-index: 1;
+  transform: scale(1.05);
+}
+
+/* Accent border for keyboard focus only, never on mouse hover */
+:host(:focus-visible) {
   border-color: var(--fx-accent-default);
   outline: none; /* the accent border already shows focus */
-  transform: scale(1.05);
 }
 :host(:hover) .extra,
 :host(:focus-within) .extra { display: block; }

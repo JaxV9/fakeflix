@@ -9,13 +9,28 @@
 
 .fx-carousel-title { padding: 0 var(--fx-page-gutter); }
 
+/* Title on the left, optional "see all" link on the right */
+.fx-carousel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--fx-space-4);
+  padding: 0 var(--fx-page-gutter);
+}
+
+.fx-carousel-header .fx-carousel-title { padding: 0; }
+
 .fx-carousel-row {
   display: flex;
   gap: var(--fx-space-4);
   /* Vertical padding leaves room for the hover scale of the cards */
   padding: var(--fx-space-4) var(--fx-page-gutter);
   overflow-x: auto;
+  scrollbar-width: none;
 }
+
+/* Older Safari versions ignore scrollbar-width */
+.fx-carousel-row::-webkit-scrollbar { display: none; }
 
 .fx-carousel-row > * { flex-shrink: 0; }
 

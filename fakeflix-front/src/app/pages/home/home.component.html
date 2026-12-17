@@ -33,7 +33,7 @@
     @for (genre of moviesService.randomGenres(); track genre.id) {
       @if (moviesService.moviesHome().byGenre[genre.id]; as movies) {
         @if (movies.length) {
-          <app-carousel [title]="genre.name" [movies]="movies" />
+          <app-carousel [title]="genre.name" [movies]="movies" [seeAllLink]="'/movies/' + genre.id" />
         }
       }
     }

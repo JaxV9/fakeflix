@@ -14,6 +14,12 @@ export const routes: Routes = [
       import('./pages/movie-details/movie-details.component').then((m) => m.MovieDetailsComponent),
   },
   {
+    path: 'movies/:typeId',
+    title: 'Films par genre – Fakeflix',
+    loadComponent: () =>
+      import('./pages/genre-movies/genre-movies.component').then((m) => m.GenreMoviesComponent),
+  },
+  {
     path: 'doc',
     title: 'Composants – Fakeflix',
     loadComponent: () => import('./pages/doc/doc.component').then((m) => m.DocComponent),

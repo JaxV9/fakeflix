@@ -92,7 +92,7 @@ export class MoviesService {
     return path ? `${TMDB_IMAGE_BASE_URL}/${size}${path}` : null;
   }
 
-  private formatYear(releaseDate: string | null | undefined): string | null {
+  formatYear(releaseDate: string | null | undefined): string | null {
     return releaseDate?.slice(0, 4) || null;
   }
 

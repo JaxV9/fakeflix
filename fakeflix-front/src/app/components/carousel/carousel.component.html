@@ -1,5 +1,10 @@
 <section class="fx-carousel">
-  <h2 class="fx-h2 fx-carousel-title">{{ title() }}</h2>
+  <div class="fx-carousel-header">
+    <h2 class="fx-h2 fx-carousel-title">{{ title() }}</h2>
+    @if (seeAllLink(); as link) {
+    <a appSeeAllLink [routerLink]="link" [attr.aria-label]="'Voir plus : ' + title()"></a>
+    }
+  </div>
   <div class="fx-carousel-row">
     @for (movie of movies(); track movie.id) {
     <app-poster-card [title]="movie.title" [posterUrl]="movie.posterMediumPath" [rating]="movie.vote_average"

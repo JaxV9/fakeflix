@@ -1,0 +1,34 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fx-space-6);
+  padding: var(--fx-space-8) var(--fx-page-gutter) var(--fx-space-16);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--fx-space-6);
+}
+
+/* Keeps two cards per row on phones */
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--fx-space-4);
+  }
+}
+
+/* Element selectors raise specificity above the fixed sizes of the card and skeleton */
+.grid app-poster-card { width: 100%; }
+
+.grid app-skeleton {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+}
