@@ -110,3 +110,24 @@ app-navbar.fx-navbar-overlay {
   font: var(--fx-font-body-sm);
   color: var(--fx-text-secondary);
 }
+
+.fx-poster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--fx-space-6);
+}
+
+@media (max-width: 767px) {
+  .fx-poster-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--fx-space-4);
+  }
+}
+
+.fx-poster-grid app-poster-card { width: 100%; }
+
+.fx-poster-grid app-skeleton {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+}

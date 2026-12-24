@@ -1,0 +1,36 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: var(--fx-space-3);
+  height: 56px;
+  padding: 0 20px;
+  border: 2px solid var(--fx-border-default);
+  border-radius: var(--fx-radius-md);
+  background: var(--fx-bg-elevated);
+}
+
+:host(:focus-within) { border-color: var(--fx-accent-default); }
+
+input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--fx-text-primary);
+  font: var(--fx-font-body);
+}
+
+input::placeholder { color: var(--fx-text-muted); }
+
+/* The clear button of the component replaces the native one */
+input::-webkit-search-cancel-button { display: none; }
+
+button {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fx-text-primary);
+  cursor: pointer;
+}

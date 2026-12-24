@@ -29,6 +29,11 @@ export class MoviesService {
     [...this.moviesType()].sort(() => Math.random() - 0.5).slice(0, RANDOM_GENRES_COUNT),
   );
 
+  // Search page
+  readonly searchResults = this.facade.searchResults;
+  readonly searchLoading = this.facade.searchLoading;
+  readonly searchError = this.facade.searchError;
+
   // Movie displayed on the details page
   private readonly selectedMovieId = signal<number | null>(null);
 
@@ -81,6 +86,10 @@ export class MoviesService {
   retryDiscoverMovies(typeId: number) {
     if (!this.moviesType().length) this.loadMoviesType();
     this.loadNextDiscoverMovies(typeId);
+  }
+
+  search(query: string) {
+    this.facade.searchContent(query, 'fr');
   }
 
   selectMovie(id: number) {

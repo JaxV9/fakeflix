@@ -16,26 +16,3 @@ main {
   align-items: flex-start;
   gap: var(--fx-space-3);
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: var(--fx-space-6);
-}
-
-/* Keeps two cards per row on phones */
-@media (max-width: 767px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--fx-space-4);
-  }
-}
-
-/* Element selectors raise specificity above the fixed sizes of the card and skeleton */
-.grid app-poster-card { width: 100%; }
-
-.grid app-skeleton {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 3;
-}

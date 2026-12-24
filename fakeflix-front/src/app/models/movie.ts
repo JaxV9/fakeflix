@@ -42,6 +42,7 @@ export interface SearchResult {
   title: string;
   release_date: string | null;
   media_type: 'movie' | 'tv';
+  posterMediumPath: string | null;
 }
 
 export interface MovieType {

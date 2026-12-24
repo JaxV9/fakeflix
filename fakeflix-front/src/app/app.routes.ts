@@ -20,6 +20,11 @@ export const routes: Routes = [
       import('./pages/genre-movies/genre-movies.component').then((m) => m.GenreMoviesComponent),
   },
   {
+    path: 'recherche',
+    title: 'Recherche – Fakeflix',
+    loadComponent: () => import('./pages/search/search.component').then((m) => m.SearchComponent),
+  },
+  {
     path: 'doc',
     title: 'Composants – Fakeflix',
     loadComponent: () => import('./pages/doc/doc.component').then((m) => m.DocComponent),

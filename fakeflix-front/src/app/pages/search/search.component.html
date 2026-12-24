@@ -1,0 +1,37 @@
+<app-navbar />
+
+<main>
+  <h1 class="fx-visually-hidden">Recherche</h1>
+
+  <app-search-field [value]="q() ?? ''" (valueChange)="onType($event)" />
+
+  @if (!query()) {
+    <p class="fx-note">Saisissez le titre d'un film ou d'une série.</p>
+  } @else if (moviesService.searchLoading()) {
+    <div class="fx-poster-grid" aria-busy="true" aria-label="Chargement">
+      @for (i of skeletonPosters; track i) {
+        <app-skeleton variant="poster" />
+      }
+    </div>
+  } @else if (moviesService.searchError()) {
+    <div class="status" role="alert">
+      <p class="fx-note">La recherche est impossible pour le moment.</p>
+      <button appButton type="button" variant="secondary" (click)="retry()">Réessayer</button>
+    </div>
+  } @else if (moviesService.searchResults().length) {
+    <h2 class="fx-h3" role="status">
+      {{ moviesService.searchResults().length }}
+      {{ moviesService.searchResults().length > 1 ? 'résultats' : 'résultat' }} pour « {{ query() }} »
+    </h2>
+    <div class="fx-poster-grid">
+      @for (result of moviesService.searchResults(); track result.media_type + result.id) {
+        <app-poster-card [title]="result.title" [posterUrl]="result.posterMediumPath"
+          [year]="moviesService.formatYear(result.release_date)"
+          [genre]="result.media_type === 'movie' ? 'Film' : 'Série'"
+          [link]="result.media_type === 'movie' ? '/movie/' + result.id : null" />
+      }
+    </div>
+  } @else {
+    <p class="fx-note" role="status">Aucun résultat pour « {{ query() }} ».</p>
+  }
+</main>

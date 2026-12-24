@@ -19,13 +19,11 @@
 </nav>
 
 <div class="actions">
-  <label class="search desktop" title="Bientôt disponible">
-    <app-icon name="search" [size]="16" />
-    <input type="search" placeholder="Bientôt disponible" aria-label="Rechercher" disabled
-      (input)="onSearch($event)" />
-  </label>
-  <button appIconButton type="button" class="mobile" variant="ghost" icon="search" disabled
-    aria-label="Rechercher (bientôt disponible)" (click)="searchClick.emit()"></button>
+  <a class="search desktop" routerLink="/recherche">
+    <app-icon name="search" [size]="18" />
+    Films et séries
+  </a>
+  <a appIconButton class="mobile" variant="ghost" icon="search" routerLink="/recherche" aria-label="Rechercher"></a>
   <button appProfileAvatar type="button" size="sm" disabled title="Bientôt disponible"
     [name]="profileName()" (click)="profileClick.emit()"></button>
 </div>

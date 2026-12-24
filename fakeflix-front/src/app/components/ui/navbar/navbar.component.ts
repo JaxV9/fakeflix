@@ -27,12 +27,5 @@ export class NavbarComponent {
   readonly items = input<readonly NavItem[]>(NAV_ITEMS);
   readonly profileName = input('Profil');
 
-  readonly searchChange = output<string>();
-  /** Mobile only: there is no search field to emit searchChange */
-  readonly searchClick = output<void>();
   readonly profileClick = output<void>();
-
-  protected onSearch(event: Event): void {
-    this.searchChange.emit((event.target as HTMLInputElement).value);
-  }
 }

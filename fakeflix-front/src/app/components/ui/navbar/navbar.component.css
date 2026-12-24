@@ -23,28 +23,14 @@
   gap: var(--fx-space-2);
   width: 224px;
   height: 40px;
-  padding: 0 14px;
+  padding: 0 var(--fx-space-4) 0 var(--fx-space-3);
   border: 1px solid var(--fx-border-default);
   border-radius: var(--fx-radius-full);
   background: var(--fx-bg-surface);
-  color: var(--fx-text-secondary);
-}
-
-.search:focus-within { border-color: var(--fx-accent-default); }
-
-input:disabled { cursor: not-allowed; }
-
-input {
-  min-width: 0;
-  flex: 1;
-  border: 0;
-  outline: none;
-  background: none;
-  color: var(--fx-text-primary);
+  color: var(--fx-text-muted);
   font: var(--fx-font-body-sm);
+  text-decoration: none;
 }
-
-input::placeholder { color: var(--fx-text-muted); }
 
 .mobile { display: none !important; }
 
