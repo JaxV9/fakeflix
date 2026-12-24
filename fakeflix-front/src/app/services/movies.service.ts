@@ -20,7 +20,6 @@ export class MoviesService {
   readonly loading = this.facade.loading;
   readonly error = this.facade.error;
 
-  // Home page
   readonly heroMovies = computed(() => this.trending().slice(0, 3));
   readonly isLoading = computed(() => this.loading() || (!this.trending().length && !this.error()));
 
@@ -29,12 +28,13 @@ export class MoviesService {
     [...this.moviesType()].sort(() => Math.random() - 0.5).slice(0, RANDOM_GENRES_COUNT),
   );
 
-  // Search page
+  readonly allMovies = computed(() => (this.facade.allMoviesPage() ? this.facade.allMovies() : undefined));
+  readonly allMoviesFailed = computed(() => this.facade.allMoviesError() !== null);
+
   readonly searchResults = this.facade.searchResults;
   readonly searchLoading = this.facade.searchLoading;
   readonly searchError = this.facade.searchError;
 
-  // Movie displayed on the details page
   private readonly selectedMovieId = signal<number | null>(null);
 
   readonly movie = computed(() => this.moviesDetails().find((m) => m.id === this.selectedMovieId()));
@@ -86,6 +86,14 @@ export class MoviesService {
   retryDiscoverMovies(typeId: number) {
     if (!this.moviesType().length) this.loadMoviesType();
     this.loadNextDiscoverMovies(typeId);
+  }
+
+  loadAllMovies() {
+    if (!this.facade.allMoviesPage()) this.loadNextAllMovies();
+  }
+
+  loadNextAllMovies() {
+    this.facade.loadNextAllMovies('fr');
   }
 
   search(query: string) {

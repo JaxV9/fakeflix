@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { catchError, map, mergeMap, of, switchMap, takeUntil } from 'rxjs';
+import { catchError, exhaustMap, map, mergeMap, of, switchMap, takeUntil } from 'rxjs';
 import { HttpService } from '../../services/http.service';
 import { MoviesActions } from './movies.actions';
 
@@ -36,6 +36,21 @@ export class MoviesEffects {
           ))),
           catchError((error) => {
             return of(MoviesActions.loadMoviesTypeFailure({ error: error?.message ?? String(error) }));
+          })
+        )
+      })
+    )
+  })
+
+  loadAllMovies = createEffect(() => {
+    return this.actions$.pipe(
+      ofType(MoviesActions.loadAllMovies),
+      // exhaustMap: ignores new requests while a page is still loading
+      exhaustMap((action) => {
+        return this.httpService.loadAllMovies(action.page, action.lang).pipe(
+          map((response) => MoviesActions.loadAllMoviesSuccess({ page: response.page, results: response.results })),
+          catchError((error) => {
+            return of(MoviesActions.loadAllMoviesFailure({ error: error?.message ?? String(error) }));
           })
         )
       })

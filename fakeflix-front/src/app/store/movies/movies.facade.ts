@@ -12,6 +12,9 @@ export class MoviesFacade {
 
   readonly trendingMovies = this.store.selectSignal(moviesFeature.selectTrending);
   readonly moviesType = this.store.selectSignal(moviesFeature.selectMoviesType);
+  readonly allMovies = this.store.selectSignal(moviesFeature.selectAllMovies);
+  readonly allMoviesPage = this.store.selectSignal(moviesFeature.selectAllMoviesPage);
+  readonly allMoviesError = this.store.selectSignal(moviesFeature.selectAllMoviesError);
   readonly discoverMovies = this.store.selectSignal(moviesFeature.selectDiscover);
   readonly discoverPages = this.store.selectSignal(moviesFeature.selectDiscoverPages);
   readonly discoverErrors = this.store.selectSignal(moviesFeature.selectDiscoverErrors);
@@ -33,6 +36,14 @@ export class MoviesFacade {
 
   setHomeGenres(genreIds: number[]): void {
     this.store.dispatch(MoviesActions.setHomeGenres({ genreIds }));
+  }
+
+  loadAllMovies(page: number, lang: Lang): void {
+    this.store.dispatch(MoviesActions.loadAllMovies({ page, lang }));
+  }
+
+  loadNextAllMovies(lang: Lang): void {
+    this.loadAllMovies(this.allMoviesPage() + 1, lang);
   }
 
   loadDiscoverMovies(typeId: number, page: number, lang: Lang): void {
