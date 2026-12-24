@@ -19,6 +19,10 @@ export class HttpService {
     return this.get<MovieSummaryList>(`/api/movies/${page}/${lang}`);
   }
 
+  loadAllTv(page: number, lang: Lang): Observable<MovieSummaryList> {
+    return this.get<MovieSummaryList>(`/api/tv/${page}/${lang}`);
+  }
+
   loadTrendingMovies(params: TrendingMoviesParams): Observable<MovieSummaryList> {
     return this.get<MovieSummaryList>(`/api/movies/trend/${params.period}/${params.lang}`);
   }

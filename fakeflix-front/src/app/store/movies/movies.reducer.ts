@@ -14,6 +14,9 @@ export interface MoviesState {
   allMovies: MovieSummary[];
   allMoviesPage: number;
   allMoviesError: string | null;
+  allTv: MovieSummary[];
+  allTvPage: number;
+  allTvError: string | null;
   discover: Partial<Record<number, MovieSummary[]>>;
   discoverPages: Partial<Record<number, number>>;
   discoverErrors: Partial<Record<number, boolean>>;
@@ -33,6 +36,9 @@ const initialState: MoviesState = {
   allMovies: [],
   allMoviesPage: 0,
   allMoviesError: null,
+  allTv: [],
+  allTvPage: 0,
+  allTvError: null,
   discover: {},
   discoverPages: {},
   discoverErrors: {},
@@ -114,6 +120,19 @@ export const moviesFeature = createFeature({
     on(MoviesActions.loadAllMoviesFailure, (state, { error }): MoviesState => ({
       ...state,
       allMoviesError: error,
+    })),
+    on(MoviesActions.loadAllTv, (state): MoviesState => ({
+      ...state,
+      allTvError: null,
+    })),
+    on(MoviesActions.loadAllTvSuccess, (state, { page, results }): MoviesState => ({
+      ...state,
+      allTv: appendNewMovies(state.allTv, results),
+      allTvPage: page,
+    })),
+    on(MoviesActions.loadAllTvFailure, (state, { error }): MoviesState => ({
+      ...state,
+      allTvError: error,
     })),
     on(MoviesActions.loadDiscoverMovies, (state, { typeId }): MoviesState => ({
       ...state,

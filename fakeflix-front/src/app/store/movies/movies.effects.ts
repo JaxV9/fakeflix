@@ -57,6 +57,21 @@ export class MoviesEffects {
     )
   })
 
+  loadAllTv = createEffect(() => {
+    return this.actions$.pipe(
+      ofType(MoviesActions.loadAllTv),
+      // exhaustMap: ignores new requests while a page is still loading
+      exhaustMap((action) => {
+        return this.httpService.loadAllTv(action.page, action.lang).pipe(
+          map((response) => MoviesActions.loadAllTvSuccess({ page: response.page, results: response.results })),
+          catchError((error) => {
+            return of(MoviesActions.loadAllTvFailure({ error: error?.message ?? String(error) }));
+          })
+        )
+      })
+    )
+  })
+
   loadDiscoverMovies = createEffect(() => {
     return this.actions$.pipe(
       ofType(MoviesActions.loadDiscoverMovies),
