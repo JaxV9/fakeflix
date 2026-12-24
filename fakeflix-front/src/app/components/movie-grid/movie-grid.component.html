@@ -3,7 +3,7 @@
     <div class="fx-poster-grid">
       @for (movie of list; track movie.id) {
         <app-poster-card [title]="movie.title" [posterUrl]="movie.posterMediumPath" [rating]="movie.vote_average"
-          [year]="moviesService.formatYear(movie.release_date)" [link]="'/movie/' + movie.id" />
+          [year]="moviesService.formatYear(movie.release_date)" [link]="clickable() ? '/movie/' + movie.id : null" />
       }
     </div>
     @if (failed()) {
@@ -19,7 +19,7 @@
   }
 } @else if (failed()) {
   <div class="status" role="alert">
-    <p class="fx-note">Impossible de charger les films pour le moment.</p>
+    <p class="fx-note">{{ errorMessage() }}</p>
     <button appButton type="button" variant="secondary" (click)="retry.emit()">Réessayer</button>
   </div>
 } @else {

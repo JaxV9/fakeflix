@@ -31,6 +31,9 @@ export class MoviesService {
   readonly allMovies = computed(() => (this.facade.allMoviesPage() ? this.facade.allMovies() : undefined));
   readonly allMoviesFailed = computed(() => this.facade.allMoviesError() !== null);
 
+  readonly allTv = computed(() => (this.facade.allTvPage() ? this.facade.allTv() : undefined));
+  readonly allTvFailed = computed(() => this.facade.allTvError() !== null);
+
   readonly searchResults = this.facade.searchResults;
   readonly searchLoading = this.facade.searchLoading;
   readonly searchError = this.facade.searchError;
@@ -94,6 +97,14 @@ export class MoviesService {
 
   loadNextAllMovies() {
     this.facade.loadNextAllMovies('fr');
+  }
+
+  loadAllTv() {
+    if (!this.facade.allTvPage()) this.loadNextAllTv();
+  }
+
+  loadNextAllTv() {
+    this.facade.loadNextAllTv('fr');
   }
 
   search(query: string) {

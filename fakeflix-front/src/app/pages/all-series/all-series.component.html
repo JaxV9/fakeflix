@@ -1,0 +1,9 @@
+<app-navbar />
+
+<main>
+  <h1 class="fx-h1">Séries</h1>
+
+  <app-movie-grid [movies]="moviesService.allTv()" [failed]="moviesService.allTvFailed()" [clickable]="false"
+    emptyMessage="Aucune série pour le moment." errorMessage="Impossible de charger les séries pour le moment."
+    (endReached)="moviesService.loadNextAllTv()" (retry)="moviesService.loadNextAllTv()" />
+</main>

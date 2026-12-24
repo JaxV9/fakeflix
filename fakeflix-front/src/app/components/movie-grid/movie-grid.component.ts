@@ -20,6 +20,9 @@ export class MovieGridComponent {
   readonly movies = input.required<MovieSummary[] | undefined>();
   readonly failed = input<boolean>();
   readonly emptyMessage = input.required<string>();
+  readonly errorMessage = input('Impossible de charger les films pour le moment.');
+  // Series have no details page yet: their cards are not clickable
+  readonly clickable = input(true);
 
   readonly endReached = output<void>();
   readonly retry = output<void>();
