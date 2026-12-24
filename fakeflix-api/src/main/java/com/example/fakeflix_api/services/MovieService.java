@@ -12,6 +12,7 @@ import com.example.fakeflix_api.dtos.MoviesSumListDto;
 import com.example.fakeflix_api.dtos.MoviesSumTmdbListDto;
 import com.example.fakeflix_api.dtos.MoviesTypeListTmdbDto;
 import com.example.fakeflix_api.dtos.Period;
+import com.example.fakeflix_api.dtos.SearchContentDto;
 import com.example.fakeflix_api.external_clients.TmdbClient;
 
 @Service
@@ -72,5 +73,17 @@ public class MovieService {
         MoviesSumTmdbListDto response = tmdbClient.getDiscoverMovies(typeId, page, lang);
         List<MovieSumDto> updatedResults = transormMovieTmdbToClassic(response);
         return new MoviesSumListDto(response.page(), updatedResults);
+    }
+
+    @Cacheable("SearchMovieOrTV")
+    public List<SearchContentDto> searchMovieOrTV(String content, Lang lang) {
+        MoviesSumTmdbListDto response = tmdbClient.searchMovieOrTV(content, lang);
+        return response.results().stream()
+                .map(res -> new SearchContentDto(
+                        res.id(),
+                        res.title() == null ? res.name() : res.title(),
+                        res.releaseDate() == null ? res.firstAirDate() : res.releaseDate(),
+                        res.mediaType()))
+                .toList();
     }
 }

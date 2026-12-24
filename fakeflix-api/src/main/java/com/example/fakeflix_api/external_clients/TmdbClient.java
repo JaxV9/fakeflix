@@ -54,4 +54,15 @@ public class TmdbClient {
                 .retrieve()
                 .body(MoviesSumTmdbListDto.class);
     }
+
+    public MoviesSumTmdbListDto searchMovieOrTV(String content, Lang lang) {
+        String choosenLang = (lang == Lang.fr) ? "fr-FR" : "en-EN";
+        String params = "?language=" + choosenLang +
+                "&query=" + content;
+
+        return tmdbRestClient.get()
+                .uri("/search/multi" + params)
+                .retrieve()
+                .body(MoviesSumTmdbListDto.class);
+    }
 }
