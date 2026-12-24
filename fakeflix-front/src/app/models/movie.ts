@@ -37,6 +37,13 @@ export interface MovieSummaryList {
   results: MovieSummary[];
 }
 
+export interface SearchResult {
+  id: number;
+  title: string;
+  release_date: string | null;
+  media_type: 'movie' | 'tv';
+}
+
 export interface MovieType {
   id: number;
   name: string;

@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { catchError, map, mergeMap, of, switchMap } from 'rxjs';
+import { catchError, map, mergeMap, of, switchMap, takeUntil } from 'rxjs';
 import { HttpService } from '../../services/http.service';
 import { MoviesActions } from './movies.actions';
 
@@ -52,6 +52,23 @@ export class MoviesEffects {
           catchError((error) => {
             return of(MoviesActions.loadDiscoverMoviesFailure({ typeId: action.typeId, error: error?.message ?? String(error) }));
           })
+        )
+      })
+    )
+  })
+
+  searchContent = createEffect(() => {
+    return this.actions$.pipe(
+      ofType(MoviesActions.searchContent),
+      switchMap((action) => {
+        return this.httpService.searchContent(action.query, action.lang).pipe(
+          map((results) => MoviesActions.searchContentSuccess({
+            results: results.filter((result) => result.media_type === 'movie' || result.media_type === 'tv'),
+          })),
+          catchError((error) => {
+            return of(MoviesActions.searchContentFailure({ error: error?.message ?? String(error) }));
+          }),
+          takeUntil(this.actions$.pipe(ofType(MoviesActions.clearSearch))),
         )
       })
     )

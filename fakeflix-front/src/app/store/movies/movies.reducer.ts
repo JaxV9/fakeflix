@@ -1,5 +1,5 @@
 import { createFeature, createReducer, on } from '@ngrx/store';
-import { MovieDetails, MovieSummary, MovieType } from '../../models/movie';
+import { MovieDetails, MovieSummary, MovieType, SearchResult } from '../../models/movie';
 import { MoviesActions } from './movies.actions';
 
 // Movies displayed on the home page, without duplicates across carousels
@@ -17,6 +17,9 @@ export interface MoviesState {
   homeGenreIds: number[];
   moviesHome: MoviesHome;
   moviesDetails: MovieDetails[];
+  searchResults: SearchResult[];
+  searchLoading: boolean;
+  searchError: string | null;
   loading: boolean;
   error: string | null;
 }
@@ -30,11 +33,13 @@ const initialState: MoviesState = {
   homeGenreIds: [],
   moviesHome: { trending: [], byGenre: {} },
   moviesDetails: [],
+  searchResults: [],
+  searchLoading: false,
+  searchError: null,
   loading: false,
   error: null,
 };
 
-// A movie is kept only in the first carousel where it appears: trending first, then genres in display order
 function buildMoviesHome(state: MoviesState): MoviesHome {
   const seen = new Set<number>();
   const keepNew = (movies: MovieSummary[]): MovieSummary[] =>
@@ -52,7 +57,6 @@ function buildMoviesHome(state: MoviesState): MoviesHome {
   return { trending, byGenre };
 }
 
-// TMDB can return the same movie on two consecutive pages
 function appendNewMovies(current: MovieSummary[], next: MovieSummary[]): MovieSummary[] {
   const ids = new Set(current.map((movie) => movie.id));
   return [...current, ...next.filter((movie) => !ids.has(movie.id))];
@@ -119,6 +123,29 @@ export const moviesFeature = createFeature({
       ...state,
       loading: false,
       error,
+    })),
+    // Search has its own flags so that typing a query does not bring back the page skeleton
+    on(MoviesActions.searchContent, (state): MoviesState => ({
+      ...state,
+      searchLoading: true,
+      searchError: null,
+    })),
+    on(MoviesActions.searchContentSuccess, (state, { results }): MoviesState => ({
+      ...state,
+      searchResults: results,
+      searchLoading: false,
+    })),
+    on(MoviesActions.searchContentFailure, (state, { error }): MoviesState => ({
+      ...state,
+      searchResults: [],
+      searchLoading: false,
+      searchError: error,
+    })),
+    on(MoviesActions.clearSearch, (state): MoviesState => ({
+      ...state,
+      searchResults: [],
+      searchLoading: false,
+      searchError: null,
     })),
   ),
 });

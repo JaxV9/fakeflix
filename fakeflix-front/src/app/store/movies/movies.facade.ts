@@ -17,6 +17,9 @@ export class MoviesFacade {
   readonly discoverErrors = this.store.selectSignal(moviesFeature.selectDiscoverErrors);
   readonly moviesHome = this.store.selectSignal(moviesFeature.selectMoviesHome);
   readonly moviesDetails = this.store.selectSignal(moviesFeature.selectMoviesDetails);
+  readonly searchResults = this.store.selectSignal(moviesFeature.selectSearchResults);
+  readonly searchLoading = this.store.selectSignal(moviesFeature.selectSearchLoading);
+  readonly searchError = this.store.selectSignal(moviesFeature.selectSearchError);
   readonly loading = this.store.selectSignal(moviesFeature.selectLoading);
   readonly error = this.store.selectSignal(moviesFeature.selectError);
 
@@ -43,5 +46,19 @@ export class MoviesFacade {
 
   loadMovieDetails(id: number, lang: Lang): void {
     this.store.dispatch(MoviesActions.loadMovieDetails({ id, lang }));
+  }
+
+  // An empty query clears the results: the API route needs a search term
+  searchContent(query: string, lang: Lang): void {
+    const trimmedQuery = query.trim();
+    if (trimmedQuery) {
+      this.store.dispatch(MoviesActions.searchContent({ query: trimmedQuery, lang }));
+    } else {
+      this.clearSearch();
+    }
+  }
+
+  clearSearch(): void {
+    this.store.dispatch(MoviesActions.clearSearch());
   }
 }

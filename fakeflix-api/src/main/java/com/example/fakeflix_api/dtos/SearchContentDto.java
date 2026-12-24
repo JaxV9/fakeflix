@@ -6,5 +6,6 @@ public record SearchContentDto(
         long id,
         String title,
         @JsonProperty("release_date") String releaseDate,
-        @JsonProperty("media_type") String mediaType) {
+        @JsonProperty("media_type") String mediaType,
+        String posterMediumPath) {
 }

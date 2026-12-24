@@ -57,11 +57,9 @@ public class TmdbClient {
 
     public MoviesSumTmdbListDto searchMovieOrTV(String content, Lang lang) {
         String choosenLang = (lang == Lang.fr) ? "fr-FR" : "en-EN";
-        String params = "?language=" + choosenLang +
-                "&query=" + content;
 
         return tmdbRestClient.get()
-                .uri("/search/multi" + params)
+                .uri("/search/multi?language={language}&query={query}", choosenLang, content)
                 .retrieve()
                 .body(MoviesSumTmdbListDto.class);
     }

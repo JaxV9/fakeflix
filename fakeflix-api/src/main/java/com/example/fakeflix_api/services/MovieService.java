@@ -78,12 +78,16 @@ public class MovieService {
     @Cacheable("SearchMovieOrTV")
     public List<SearchContentDto> searchMovieOrTV(String content, Lang lang) {
         MoviesSumTmdbListDto response = tmdbClient.searchMovieOrTV(content, lang);
-        return response.results().stream()
+        List<SearchContentDto> responseFormated = response.results().stream()
+                .filter(res -> res.posterPath() != null)
                 .map(res -> new SearchContentDto(
                         res.id(),
                         res.title() == null ? res.name() : res.title(),
                         res.releaseDate() == null ? res.firstAirDate() : res.releaseDate(),
-                        res.mediaType()))
+                        res.mediaType(),
+                        res.posterPath() == null ? null : "https://image.tmdb.org/t/p/w780" + res.posterPath()))
                 .toList();
+
+        return responseFormated;
     }
 }
