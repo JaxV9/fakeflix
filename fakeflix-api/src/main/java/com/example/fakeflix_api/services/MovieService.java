@@ -71,7 +71,12 @@ public class MovieService {
     @Cacheable("DiscoverMovies")
     public MoviesSumListDto getDiscoverMovies(int typeId, int page, Lang lang) {
         MoviesSumTmdbListDto response = tmdbClient.getDiscoverMovies(typeId, page, lang);
-        List<MovieSumDto> updatedResults = transormMovieTmdbToClassic(response);
+        MoviesSumTmdbListDto filteredResponse = new MoviesSumTmdbListDto(
+                response.page(),
+                response.results().stream()
+                        .filter(res -> res.posterPath() != null)
+                        .toList());
+        List<MovieSumDto> updatedResults = transormMovieTmdbToClassic(filteredResponse);
         return new MoviesSumListDto(response.page(), updatedResults);
     }
 
