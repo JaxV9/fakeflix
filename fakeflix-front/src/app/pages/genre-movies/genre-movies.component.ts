@@ -1,14 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, input, OnChanges, viewChild } from '@angular/core';
-import { ButtonComponent } from '../../components/ui/button/button.component';
+import { ChangeDetectionStrategy, Component, computed, inject, input, OnChanges } from '@angular/core';
+import { MovieGridComponent } from '../../components/movie-grid/movie-grid.component';
 import { NavbarComponent } from '../../components/ui/navbar/navbar.component';
-import { PosterCardComponent } from '../../components/ui/poster-card/poster-card.component';
-import { SkeletonComponent } from '../../components/ui/skeleton/skeleton.component';
 import { MoviesService } from '../../services/movies.service';
 
 @Component({
   selector: 'app-genre-movies',
   standalone: true,
-  imports: [ButtonComponent, NavbarComponent, PosterCardComponent, SkeletonComponent],
+  imports: [MovieGridComponent, NavbarComponent],
   templateUrl: './genre-movies.component.html',
   styleUrl: './genre-movies.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,34 +24,11 @@ export class GenreMoviesComponent implements OnChanges {
 
   protected readonly failed = computed(() => this.moviesService.discoverErrors()[Number(this.typeId())]);
 
-  private readonly pageEnd = viewChild<ElementRef<HTMLElement>>('pageEnd');
-  private readonly movieCount = computed(() => this.movies()?.length ?? 0);
-
-  protected readonly skeletonPosters = Array.from({ length: 12 }, (_, i) => i);
-
-  constructor() {
-    effect((onCleanup) => {
-      const pageEnd = this.pageEnd()?.nativeElement;
-      // A new observer after each page: it fires again if the end of the list is still on screen
-      this.movieCount();
-      if (!pageEnd) return;
-
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) this.loadMore();
-        },
-        { rootMargin: '0px 0px 200px 0px' },
-      );
-      observer.observe(pageEnd);
-      onCleanup(() => observer.disconnect());
-    });
-  }
-
   ngOnChanges(): void {
     this.moviesService.loadDiscoverMovies(Number(this.typeId()));
   }
 
-  private loadMore(): void {
+  protected loadMore(): void {
     this.moviesService.loadNextDiscoverMovies(Number(this.typeId()));
   }
 

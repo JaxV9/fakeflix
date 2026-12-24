@@ -1,0 +1,9 @@
+<app-navbar />
+
+<main>
+  <h1 class="fx-h1">Films</h1>
+
+  <app-movie-grid [movies]="moviesService.allMovies()" [failed]="moviesService.allMoviesFailed()"
+    emptyMessage="Aucun film pour le moment." (endReached)="moviesService.loadNextAllMovies()"
+    (retry)="moviesService.loadNextAllMovies()" />
+</main>

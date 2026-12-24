@@ -9,10 +9,3 @@ main {
   gap: var(--fx-space-6);
   padding: var(--fx-space-8) var(--fx-page-gutter) var(--fx-space-16);
 }
-
-.status {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--fx-space-3);
-}

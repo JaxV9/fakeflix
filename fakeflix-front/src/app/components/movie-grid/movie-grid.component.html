@@ -1,0 +1,31 @@
+@if (movies(); as list) {
+  @if (list.length) {
+    <div class="fx-poster-grid">
+      @for (movie of list; track movie.id) {
+        <app-poster-card [title]="movie.title" [posterUrl]="movie.posterMediumPath" [rating]="movie.vote_average"
+          [year]="moviesService.formatYear(movie.release_date)" [link]="'/movie/' + movie.id" />
+      }
+    </div>
+    @if (failed()) {
+      <div class="status" role="alert">
+        <p class="fx-note">Impossible de charger la suite pour le moment.</p>
+        <button appButton type="button" variant="secondary" (click)="retry.emit()">Réessayer</button>
+      </div>
+    }
+    <!-- Reaching this element loads the next page -->
+    <div #pageEnd aria-hidden="true"></div>
+  } @else {
+    <p class="fx-note">{{ emptyMessage() }}</p>
+  }
+} @else if (failed()) {
+  <div class="status" role="alert">
+    <p class="fx-note">Impossible de charger les films pour le moment.</p>
+    <button appButton type="button" variant="secondary" (click)="retry.emit()">Réessayer</button>
+  </div>
+} @else {
+  <div class="fx-poster-grid" aria-busy="true" aria-label="Chargement">
+    @for (i of skeletonPosters; track i) {
+      <app-skeleton variant="poster" />
+    }
+  </div>
+}
