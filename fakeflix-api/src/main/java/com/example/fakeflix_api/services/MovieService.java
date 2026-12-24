@@ -25,6 +25,7 @@ public class MovieService {
 
     private List<MovieSumDto> transormMovieTmdbToClassic(MoviesSumTmdbListDto moviesSumTmdbListDto) {
         return moviesSumTmdbListDto.results().stream()
+                .filter(res -> res.posterPath() != null)
                 .map(movie -> new MovieSumDto(
                         movie.adult(),
                         "https://image.tmdb.org/t/p/w300" + movie.backdropPath(),
@@ -71,11 +72,15 @@ public class MovieService {
     @Cacheable("DiscoverMovies")
     public MoviesSumListDto getDiscoverMovies(int typeId, int page, Lang lang) {
         MoviesSumTmdbListDto response = tmdbClient.getDiscoverMovies(typeId, page, lang);
-        MoviesSumTmdbListDto filteredResponse = new MoviesSumTmdbListDto(
-                response.page(),
-                response.results().stream()
-                        .filter(res -> res.posterPath() != null)
-                        .toList());
+        MoviesSumTmdbListDto filteredResponse = new MoviesSumTmdbListDto(response.page(), response.results());
+        List<MovieSumDto> updatedResults = transormMovieTmdbToClassic(filteredResponse);
+        return new MoviesSumListDto(response.page(), updatedResults);
+    }
+
+    @Cacheable("AllMovies")
+    public MoviesSumListDto getAllMovies(int page, Lang lang) {
+        MoviesSumTmdbListDto response = tmdbClient.getAllMovies(page, lang);
+        MoviesSumTmdbListDto filteredResponse = new MoviesSumTmdbListDto(response.page(), response.results());
         List<MovieSumDto> updatedResults = transormMovieTmdbToClassic(filteredResponse);
         return new MoviesSumListDto(response.page(), updatedResults);
     }

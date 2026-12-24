@@ -2,6 +2,7 @@ package com.example.fakeflix_api.external_clients;
 
 import com.example.fakeflix_api.dtos.Lang;
 import com.example.fakeflix_api.dtos.MovieDetailsTmdbDto;
+import com.example.fakeflix_api.dtos.MovieSumTmdbDto;
 import com.example.fakeflix_api.dtos.MoviesSumTmdbListDto;
 import com.example.fakeflix_api.dtos.MoviesTypeListTmdbDto;
 import com.example.fakeflix_api.dtos.Period;
@@ -51,6 +52,16 @@ public class TmdbClient {
                 "&page=" + String.valueOf(page);
         return tmdbRestClient.get()
                 .uri("/discover/movie" + params)
+                .retrieve()
+                .body(MoviesSumTmdbListDto.class);
+    }
+
+    public MoviesSumTmdbListDto getAllMovies(int page, Lang lang) {
+        String choosenLang = (lang == Lang.fr) ? "fr-FR" : "en-EN";
+        String params = "?language=" + choosenLang +
+                "&page=" + String.valueOf(page);
+        return tmdbRestClient.get()
+                .uri("/movie/popular" + params)
                 .retrieve()
                 .body(MoviesSumTmdbListDto.class);
     }
