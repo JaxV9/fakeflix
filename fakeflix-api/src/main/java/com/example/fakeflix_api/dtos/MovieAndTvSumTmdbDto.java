@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public record MovieSumTmdbDto(
+public record MovieAndTvSumTmdbDto(
                 boolean adult,
                 @JsonProperty("backdrop_path") String backdropPath,
                 @JsonProperty("genre_ids") List<Integer> genreIds,

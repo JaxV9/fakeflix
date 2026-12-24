@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public record MovieSumDto(
+public record MovieAndTvSumDto(
         boolean adult,
         String backdropSmallPath,
         String backdropMediumPath,
@@ -23,7 +23,7 @@ public record MovieSumDto(
         String posterOriginalPath,
         @JsonProperty("release_date") String releaseDate,
         boolean softcore,
-        boolean video,
+        Boolean video,
         @JsonProperty("vote_average") double voteAverage,
         @JsonProperty("vote_count") int voteCount,
         @JsonProperty("media_type") String mediaType) {

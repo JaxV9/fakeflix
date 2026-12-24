@@ -2,7 +2,7 @@ package com.example.fakeflix_api.dtos;
 
 import java.util.List;
 
-public record MoviesSumTmdbListDto(
+public record MoviesAndTvSumListDto(
         int page,
-        List<MovieSumTmdbDto> results) {
+        List<MovieAndTvSumDto> results) {
 }

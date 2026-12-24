@@ -2,8 +2,7 @@ package com.example.fakeflix_api.external_clients;
 
 import com.example.fakeflix_api.dtos.Lang;
 import com.example.fakeflix_api.dtos.MovieDetailsTmdbDto;
-import com.example.fakeflix_api.dtos.MovieSumTmdbDto;
-import com.example.fakeflix_api.dtos.MoviesSumTmdbListDto;
+import com.example.fakeflix_api.dtos.MoviesAndTvSumTmdbListDto;
 import com.example.fakeflix_api.dtos.MoviesTypeListTmdbDto;
 import com.example.fakeflix_api.dtos.Period;
 
@@ -21,12 +20,12 @@ public class TmdbClient {
         this.tmdbRestClient = tmdbRestClient;
     }
 
-    public MoviesSumTmdbListDto getWeekTrendingMovies(Period period, Lang lang) {
+    public MoviesAndTvSumTmdbListDto getWeekTrendingMovies(Period period, Lang lang) {
         String choosenLang = (lang == Lang.fr) ? "fr-FR" : "en-EN";
         return tmdbRestClient.get()
                 .uri("/trending/movie/" + period + "?language=" + choosenLang)
                 .retrieve()
-                .body(MoviesSumTmdbListDto.class);
+                .body(MoviesAndTvSumTmdbListDto.class);
     }
 
     public List<MoviesTypeListTmdbDto.Genres> getMoviesType(Lang lang) {
@@ -45,7 +44,7 @@ public class TmdbClient {
                 .body(MovieDetailsTmdbDto.class);
     }
 
-    public MoviesSumTmdbListDto getDiscoverMovies(int typeId, int page, Lang lang) {
+    public MoviesAndTvSumTmdbListDto getDiscoverMovies(int typeId, int page, Lang lang) {
         String choosenLang = (lang == Lang.fr) ? "fr-FR" : "en-EN";
         String params = "?language=" + choosenLang +
                 "&with_genres=" + String.valueOf(typeId) +
@@ -53,25 +52,35 @@ public class TmdbClient {
         return tmdbRestClient.get()
                 .uri("/discover/movie" + params)
                 .retrieve()
-                .body(MoviesSumTmdbListDto.class);
+                .body(MoviesAndTvSumTmdbListDto.class);
     }
 
-    public MoviesSumTmdbListDto getAllMovies(int page, Lang lang) {
+    public MoviesAndTvSumTmdbListDto getAllMovies(int page, Lang lang) {
         String choosenLang = (lang == Lang.fr) ? "fr-FR" : "en-EN";
         String params = "?language=" + choosenLang +
                 "&page=" + String.valueOf(page);
         return tmdbRestClient.get()
                 .uri("/movie/popular" + params)
                 .retrieve()
-                .body(MoviesSumTmdbListDto.class);
+                .body(MoviesAndTvSumTmdbListDto.class);
     }
 
-    public MoviesSumTmdbListDto searchMovieOrTV(String content, Lang lang) {
+    public MoviesAndTvSumTmdbListDto getAllTv(int page, Lang lang) {
+        String choosenLang = (lang == Lang.fr) ? "fr-FR" : "en-EN";
+        String params = "?language=" + choosenLang +
+                "&page=" + String.valueOf(page);
+        return tmdbRestClient.get()
+                .uri("/tv/popular" + params)
+                .retrieve()
+                .body(MoviesAndTvSumTmdbListDto.class);
+    }
+
+    public MoviesAndTvSumTmdbListDto searchMovieOrTV(String content, Lang lang) {
         String choosenLang = (lang == Lang.fr) ? "fr-FR" : "en-EN";
 
         return tmdbRestClient.get()
                 .uri("/search/multi?language={language}&query={query}", choosenLang, content)
                 .retrieve()
-                .body(MoviesSumTmdbListDto.class);
+                .body(MoviesAndTvSumTmdbListDto.class);
     }
 }
